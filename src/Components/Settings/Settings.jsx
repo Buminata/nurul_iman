@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown } from "@fortawesome/free-solid-svg-icons";
 
 //temporary start
-import EduAlert from "../EsuAlert/EduAlert";
+import EduAlert from "../EduAlert/EduAlert";
 import Overlay from "../Overlay/Overlay";
 //temporary end
 
@@ -28,7 +28,7 @@ let Settings = () => {
   };
 
   const settingsStyle = {
-    width: "100%", 
+    width: "100%",
     border: "1px solid rgb(45, 45, 45)",
     color: "rgb(175, 175, 175)", //a235g
     backgroundColor: "rgb(19, 19, 19)", //a235g
@@ -64,14 +64,14 @@ let Settings = () => {
 
   return (
     <>
-      <Nav pageName="Settings" />
+      <Nav pageName="Pengaturan" />
       <div className="container pt-3">
         <h1 className="text-center  fs-1  " style={{ margin: "80px" }}>
-          Settings
+          Pengaturan
         </h1>
 
         <div style={settingsStyle}>
-          <span className="fs-3">Dark Mode</span>
+          <span className="fs-3">Mode Gelap</span>
           <Button
             onClick={toggleSwitch}
             className="btn btn-primary"
@@ -82,12 +82,12 @@ let Settings = () => {
         </div>
 
         <div onClick={handleAlert} style={settingsStyle}>
-          <span className="fs-3">Font Size</span>
+          <span className="fs-3">Ukuran Font</span>
           <FontAwesomeIcon className="fs-2" icon={faAngleDown} />
         </div>
 
         <div style={settingsStyle}>
-          <span className="fs-3">New Content Alerts</span>
+          <span className="fs-3">Notifikasi Konten Baru</span>
           <Button
             onClick={toggleSwitch}
             className="btn btn-primary"
@@ -98,22 +98,22 @@ let Settings = () => {
         </div>
 
         <div onClick={handleAlert} style={settingsStyle}>
-          <span className="fs-3">Dailly Reminders</span>
+          <span className="fs-3">Pengingat Harian</span>
           <FontAwesomeIcon className="fs-2" icon={faAngleDown} />
         </div>
 
         <div onClick={handleAlert} style={settingsStyle}>
-          <span className="fs-3">Location</span>
+          <span className="fs-3">Lokasi</span>
           <FontAwesomeIcon className="fs-2" icon={faAngleDown} />
         </div>
 
         <div onClick={handleAlert} style={settingsStyle}>
-          <span className="fs-3">Change Language</span>
+          <span className="fs-3">Ubah Bahasa</span>
           <FontAwesomeIcon className="fs-2" icon={faAngleDown} />
         </div>
 
         <div onClick={handleAlert} style={settingsStyle}>
-          <span className="fs-3">Bookmarks & Favorites</span>
+          <span className="fs-3">Penanda & Favorit</span>
           <FontAwesomeIcon className="fs-2" icon={faAngleDown} />
         </div>
       </div>
@@ -121,7 +121,7 @@ let Settings = () => {
       {/* //temporary start */}
       {showAlert && (
         <EduAlert
-          alertMessage="This setting is currently unavailable."
+          alertMessage="Pengaturan ini sedang tidak tersedia."
           closeAlert={closeAlert}
         />
       )}

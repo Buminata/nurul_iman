@@ -1,391 +1,350 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { faArrowLeft, faSearch, faUser, faStar, faShieldAlt, faBookOpen, faHistory } from "@fortawesome/free-solid-svg-icons";
+import { motion, AnimatePresence } from "framer-motion";
 import "./Hadiths.css";
 import Nav from "../Navbar/Nav";
 
-let Sahaba = ({
-  tittle,
-  list1,
-  list2,
-  list3,
-  text1,
-  text2,
-  text3,
-  text4,
-  text5,
-  text6,
-  closePage,
-}) => {
+const SahabaDetail = ({ tittle, list1, list2, list3, text1, text2, text3, text4, text5, text6, image, closePage }) => {
   return (
-    <>
-      {/* <Nav pageName="Battle of Badr" /> */}
+    <motion.section
+      initial={{ x: "100%" }}
+      animate={{ x: 0 }}
+      exit={{ x: "100%" }}
+      transition={{ type: "spring", damping: 25, stiffness: 200 }}
+      className="fixed inset-0 z-[110] theme-bg border-none overflow-y-auto"
+    >
+      <div className="sticky top-0 z-50 bg-white/10 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex items-center gap-4">
+        <button onClick={closePage} className="w-12 h-12 flex items-center justify-center rounded-2xl bg-neutral-100 dark:bg-neutral-800 hover:bg-emerald-500 hover:text-white transition-all">
+          <FontAwesomeIcon icon={faArrowLeft} className="text-xl" />
+        </button>
+        <h2 className="text-xl font-black tracking-tight truncate uppercase">{tittle}</h2>
+      </div>
 
-      <section
-        style={{ overflowY: "scroll" }}
-        className="openPagesFixComponent"
-      >
-        <div className="itsCloseNav">
-          <FontAwesomeIcon
-            onClick={closePage}
-            className="fs-1"
-            style={{ cursor: "pointer" }}
-            icon={faArrowLeft}
-          />
-        </div>
-
-        <div className="container">
-          <div className="BattleTittle">{tittle}</div>
-
-          <div className="questionsDiv">
-            <hr />
-            <p>{list1}</p>
-            <p>{list3}</p>
-            <p>{list2}</p>
-            <hr />
-          </div>
-
-          <div id="textDiv" className="fs-5">
-            <p>{text1}</p>
-            <p>{text2}</p>
-            <p>{text3}</p>
-            <p>{text4}</p>
-            <p>{text5}</p>
-            <p>{text6}</p>
+      <div className="container mx-auto px-4 py-8 max-w-5xl">
+        <div className="relative h-[300px] md:h-[550px] rounded-[3rem] overflow-hidden mb-12 shadow-2xl group">
+          <img src={image} alt={tittle} className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent flex items-bottom p-8 md:p-16">
+            <div className="mt-auto">
+              <span className="px-5 py-2 bg-emerald-500 text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-6 inline-block shadow-xl shadow-emerald-500/20">
+                Pilar Peradaban Islam
+              </span>
+              <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-none mb-4 uppercase">{tittle}</h1>
+              <p className="text-white/60 text-lg md:text-xl font-medium max-w-2xl">{text1}</p>
+            </div>
           </div>
         </div>
-      </section>
-    </>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="lg:col-span-2 space-y-10">
+            <div className="p-10 rounded-[3rem] theme-card border relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 text-emerald-500/10">
+                <FontAwesomeIcon icon={faHistory} size="5x" />
+              </div>
+              <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                <div className="w-1.5 h-6 bg-emerald-500 rounded-full" />
+                Kisah Perjuangan
+              </h3>
+              <div className="space-y-6 text-neutral-600 dark:text-neutral-400 font-medium text-lg leading-relaxed">
+                <p>{text2}</p>
+                <p>{text3}</p>
+                <p>{text4}</p>
+                <p>{text5}</p>
+                <p>{text6}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <div className="bg-emerald-500/5 p-10 rounded-[3rem] border border-emerald-500/10 shadow-inner">
+              <h3 className="text-xl font-black text-emerald-600 dark:text-emerald-400 mb-8 flex items-center gap-3 uppercase tracking-tight">
+                <FontAwesomeIcon icon={faStar} className="text-sm" />
+                Fakta Penting
+              </h3>
+              <ul className="space-y-8">
+                {[list1, list2, list3].map((item, i) => (
+                  <li key={i} className="flex gap-5">
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                      <FontAwesomeIcon icon={i === 0 ? faShieldAlt : i === 1 ? faBookOpen : faStar} />
+                    </div>
+                    <p className="text-sm font-bold text-neutral-600 dark:text-neutral-300 leading-relaxed uppercase tracking-tight">
+                      {item}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.section>
   );
 };
 
-let Category = ({
-  tittle,
-  list1,
-  list2,
-  list3,
-  text1,
-  text2,
-  text3,
-  text4,
-  text5,
-  text6,
-}) => {
-  const [sahabaOpen, setSahabaOpen] = useState(false);
-  const handleSahaba = () => {
-    setSahabaOpen(true);
-  };
-  const closeSahaba = () => {
-    setSahabaOpen(false);
-  };
+const SahabaCard = ({ item }) => {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
       <div
-        onClick={handleSahaba}
-        className="common-category some-a h-auto text-center d-block"
+        onClick={() => setIsOpen(true)}
+        className="group cursor-pointer rounded-[2.5rem] border theme-card overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col h-full"
       >
-        <div>
-          <h2>{tittle}</h2>
+        <div className="relative h-72 overflow-hidden">
+          <img
+            src={item.image}
+            alt={item.tittle}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-bottom p-8">
+            <div className="mt-auto">
+              <span className="text-[10px] font-black tracking-[0.2em] text-emerald-400 mb-2 block uppercase">Kisah Teladan</span>
+              <h3 className="text-3xl font-black text-white leading-tight uppercase tracking-tighter">{item.tittle}</h3>
+            </div>
+          </div>
+        </div>
+        <div className="p-8 flex-1 flex flex-col justify-between space-y-4">
+          <p className="text-neutral-500 font-medium line-clamp-3 italic">"{item.text1}"</p>
+          <div className="flex items-center gap-2 text-emerald-500 text-xs font-black uppercase tracking-widest pt-4 border-t border-neutral-100 dark:border-neutral-800">
+            Lihat Selengkapnya
+            <FontAwesomeIcon icon={faArrowLeft} className="rotate-180 text-[10px]" />
+          </div>
         </div>
       </div>
 
-      {sahabaOpen && (
-        <Sahaba
-          tittle={tittle}
-          list1={list1}
-          list2={list2}
-          list3={list3}
-          text1={text1}
-          text2={text2}
-          text3={text3}
-          text4={text4}
-          text5={text5}
-          text6={text6}
-          closePage={closeSahaba}
-        />
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <SahabaDetail
+            {...item}
+            closePage={() => setIsOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };
 
 function Companions() {
-  const callCategories = [
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const sahabaList = [
     {
       id: 0,
-      tittle: "Abu Bakr Sediq",
-      list1: "Who was Abu Bakr Sediq and what is his significance in Islam?",
-      list2:
-        "What were some of the major achievements of Abu Bakr Sediq during his Caliphate?",
-      list3:
-        "How did Abu Bakr Sediq contribute to the preservation of the Quran?",
-      text1:
-        "Abu Bakr Sediq (RA) was the closest companion of Prophet Muhammad (PBUH) and the first Caliph of Islam. Known for his unwavering faith and loyalty, he was titled 'As-Siddiq' (the truthful). He was the first adult male to accept Islam and supported the Prophet through every hardship, including the migration to Madinah.",
-      text2:
-        "During his Caliphate, Abu Bakr Sediq united the Muslim community after the passing of the Prophet (PBUH). He played a crucial role in preserving Islam by combating false prophets and rebellions in the Riddah wars.",
-      text3:
-        "One of his greatest contributions was initiating the compilation of the Quran into a single manuscript. He entrusted Zaid bin Thabit to collect the Quran in written form after the deaths of many memorizers in the Battle of Yamama.",
-      text4:
-        "Abu Bakr Sediq was known for his humility and simplicity. Despite being a ruler, he lived a modest life and prioritized the needs of the Muslim community.",
-      text5:
-        "He passed away in 634 CE after a Caliphate of approximately two years. His leadership set the foundation for the growth and unity of the Muslim Ummah.",
-      text6:
-        "Abu Bakr Sediq is buried beside Prophet Muhammad (PBUH) in Masjid al-Nabawi in Madinah. His legacy continues to inspire Muslims around the world for his unwavering commitment to Islam and justice.",
+      tittle: "Abu Bakar Ash-Shiddiq",
+      list1: "Gelar 'Ash-Shiddiq' karena membenarkan Isra Mi'raj.",
+      list2: "Khalifah pertama Islam wafatnya Rasulullah SAW.",
+      list3: "Menemani hijrah Nabi Muhammad SAW di Gua Tsur.",
+      text1: "Abu Bakar (RA) adalah sahabat Nabi yang paling setia dan merupakan orang dewasa pertama yang memeluk Islam.",
+      text2: "Beliau dikenal karena kemuliaan akhlaknya dan pengorbanan hartanya yang luar biasa untuk dakwah Islam.",
+      text3: "Sebagai Khalifah, beliau berhasil menjaga stabilitas umat setelah masa kenabian berakhir.",
+      text4: "Beliau memerdekakan banyak budak, termasuk Bilal bin Rabah, dari siksaan kaum kafir Quraisy.",
+      text5: "Ketegasan beliau dalam memerangi nabi palsu dan kemurtadan menyelamatkan akidah umat.",
+      text6: "Wafat pada tahun 634 M dan dimakamkan di samping makam Rasulullah SAW di Masjid Nabawi.",
+      image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=1000"
     },
     {
       id: 1,
-      tittle: "Umar ibn Al-Khattab",
-      list1:
-        "Who was Umar ibn Al-Khattab and what is his significance in Islam?",
-      list2:
-        "What were the major reforms introduced by Umar ibn Al-Khattab during his Caliphate?",
-      list3: "How did Umar ibn Al-Khattab expand the Islamic empire?",
-      text1:
-        "Umar ibn Al-Khattab (RA) was the second Caliph of Islam and a prominent companion of Prophet Muhammad (PBUH). Known for his strong sense of justice and leadership, he embraced Islam after initially opposing it, and his conversion strengthened the Muslim community.",
-      text2:
-        "During his Caliphate, Umar introduced major administrative and social reforms, including the establishment of a centralized treasury (Bayt al-Mal), the judiciary system, and organized military departments.",
-      text3:
-        "Umar expanded the Islamic empire significantly, conquering lands such as Persia, Syria, and Egypt, bringing them under Islamic rule while ensuring the welfare and rights of non-Muslims.",
-      text4:
-        "He was known for his humility and dedication to justice, often inspecting the conditions of his people in disguise to ensure fairness.",
-      text5:
-        "Umar ibn Al-Khattab was martyred in 644 CE while leading prayers in Masjid al-Nabawi. His governance is considered a model of justice and administration.",
-      text6:
-        "He is buried beside Prophet Muhammad (PBUH) and Abu Bakr (RA) in Masjid al-Nabawi. His contributions to Islam are celebrated worldwide.",
+      tittle: "Umar bin Al-Khattab",
+      list1: "Pilar kekuatan umat Muslim yang sangat disegani.",
+      list2: "Dikenal sebagai 'Al-Faruq' (Pembeda Benar & Batil).",
+      list3: "Pendiri sistem administrasi & kalender Hijriah.",
+      text1: "Umar bin Al-Khattab (RA) adalah sosok yang kuat dan tegas yang menjadi salah satu pilar kekuatan umat Muslim.",
+      text2: "Sebelum masuk Islam, beliau adalah penentang keras, namun setelah mendapat hidayah, beliau menjadi pembela utama Islam.",
+      text3: "Di masa kepemimpinannya, Baitul Maal didirikan dan sistem peradilan disempurnakan.",
+      text4: "Beliau sangat peduli pada rakyat, sering berkeliling di malam hari untuk memastikan tak ada rakyat yang lapar.",
+      text5: "Keberaniannya membuat musuh-musuh Islam gemetar, bahkan setan pun dikatakan menjauh darinya.",
+      text6: "Wafat sebagai syahid pada 644 M dan dimakamkan di Masjid Nabawi.",
+      image: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=1000"
     },
     {
       id: 2,
-      tittle: "Uthman ibn Affan",
-      list1: "Who was Uthman ibn Affan and what is his significance in Islam?",
-      list2: "What role did Uthman ibn Affan play in compiling the Quran?",
-      list3:
-        "What were the major achievements of Uthman ibn Affan during his Caliphate?",
-      text1:
-        "Uthman ibn Affan (RA) was the third Caliph of Islam and a close companion of Prophet Muhammad (PBUH). He was known for his modesty, generosity, and deep devotion to Islam. Uthman was among the first converts to Islam.",
-      text2:
-        "He is most famous for standardizing the Quranic text. Uthman compiled the Quran into a single official version and sent copies to different parts of the Islamic empire to preserve its authenticity.",
-      text3:
-        "During his Caliphate, Uthman expanded the Islamic empire further and strengthened its naval forces. He also undertook major public welfare projects, including the expansion of Masjid al-Haram and Masjid al-Nabawi.",
-      text4:
-        "Uthman faced opposition during his later years, leading to unrest. Despite this, he remained steadfast in his commitment to unity and peace.",
-      text5:
-        "Uthman ibn Affan was martyred in 656 CE while reciting the Quran. His leadership and contributions to Islam remain a significant part of its history.",
-      text6:
-        "He is buried in Jannat al-Baqi cemetery in Madinah. His dedication to Islam and his role in preserving the Quran are his lasting legacies.",
+      tittle: "Utsman bin Affan",
+      list1: "Gelar 'Dzun Nurain' (Pemilik Dua Cahaya).",
+      list2: "Khalifah ketiga yang menstandarisasi Al-Quran.",
+      list3: "Sangat dermawan, membeli sumur Raumah untuk umat.",
+      text1: "Utsman bin Affan (RA) adalah pribadi yang sangat pemalu, lembut hati, namun luar biasa kaya dan dermawan.",
+      text2: "Beliau menyumbangkan ribuan unta dan peralatan perang untuk ekspedisi militer umat Islam.",
+      text3: "Jasa terbesarnya adalah mengkodifikasi Al-Quran ke dalam dialek Quraisy agar tak terjadi perselisihan bacaan.",
+      text4: "Meskipun sangat kaya, beliau hidup sangat sederhana dan menghabiskan malam-malamnya dengan beribadah.",
+      text5: "Kesabarannya diuji saat fitnah melanda di akhir masa kekhalifahannya.",
+      text6: "Wafat sebagai syahid saat membaca Al-Quran pada 656 M.",
+      image: "https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1000"
     },
     {
       id: 3,
-      tittle: "Ali ibn Abi Talib",
-      list1: "Who was Ali ibn Abi Talib and what is his significance in Islam?",
-      list2:
-        "What role did Ali ibn Abi Talib play in the early battles of Islam?",
-      list3: "How did Ali ibn Abi Talib contribute to Islamic governance?",
-      text1:
-        "Ali ibn Abi Talib (RA) was the cousin and son-in-law of Prophet Muhammad (PBUH) and the fourth Caliph of Islam. Known for his wisdom, bravery, and piety, Ali was among the first to accept Islam.",
-      text2:
-        "Ali played a vital role in the early battles of Islam, including Badr, Uhud, and Khandaq, showcasing remarkable bravery and loyalty to the Prophet (PBUH).",
-      text3:
-        "As Caliph, Ali emphasized justice and the welfare of the Muslim Ummah. He faced significant challenges during his rule, including the First Fitna (civil war).",
-      text4:
-        "Ali's sermons and teachings on justice and governance are preserved in Islamic literature, reflecting his deep understanding of Islam.",
-      text5:
-        "Ali ibn Abi Talib was martyred in 661 CE while praying in Kufa. His leadership and dedication to Islam are remembered with great reverence.",
-      text6:
-        "He is buried in Najaf, Iraq, where his shrine is a significant place of visitation for Muslims. Ali's wisdom and contributions continue to inspire Muslims globally.",
+      tittle: "Ali bin Abi Thalib",
+      list1: "Sepupu sekaligus menantu Nabi (SAW).",
+      list2: "Dikenal sebagai 'Babul Ilm' (Pintu Ilmu).",
+      list3: "Pahlawan dalam hampir semua perang besar Islam.",
+      text1: "Ali bin Abi Thalib (RA) adalah anak kecil pertama yang masuk Islam dan tumbuh besar dalam asuhan langsung Nabi.",
+      text2: "Keberaniannya luar biasa; beliau menggantikan Nabi tidur di ranjang pada malam hijrah untuk mengelabui musuh.",
+      text3: "Beliau adalah seorang orator ulung, filsuf, dan ahli hukum yang sangat dihormati.",
+      text4: "Sebagai Khalifah keempat, beliau menghadapi masa-masa sulit dengan penuh hikmah dan ketegasan.",
+      text5: "Kisah cintanya dengan Fatimah Az-Zahra menjadi teladan bagi pasangan Muslim di seluruh dunia.",
+      text6: "Wafat pada 661 M dan dimakamkan di Najaf, Irak.",
+      image: "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=1000"
     },
-
     {
       id: 4,
-      tittle: "Talha ibn Ubaydullah",
-      list1:
-        "Who was Talha ibn Ubaydullah and what is his significance in Islam?",
-      list2: "What role did Talha ibn Ubaydullah play in the Battle of Uhud?",
-      list3: "What are some key virtues of Talha ibn Ubaydullah?",
-      text1:
-        "Talha ibn Ubaydullah (RA) was a prominent companion of Prophet Muhammad (PBUH) and is one of the ten Sahaba promised Paradise (Ashara Mubashshara). He accepted Islam early and supported the Prophet throughout his life.",
-      text2:
-        "Talha is particularly remembered for his bravery and dedication during the Battle of Uhud, where he shielded the Prophet (PBUH) from enemy attacks, sustaining numerous wounds in the process.",
-      text3:
-        "He was a generous and selfless individual, often using his wealth to support the poor and those in need within the Muslim community.",
-      text4:
-        "Talha ibn Ubaydullah's loyalty and sacrifices for Islam earned him the title of 'The Living Martyr' (Shaheed al-Hayy) by the Prophet (PBUH).",
-      text5:
-        "He passed away in 656 CE during the Battle of the Camel. His contributions to Islam and his unwavering support of the Prophet remain a vital part of Islamic history.",
-      text6:
-        "Talha is buried in Basra, Iraq. He is remembered as a symbol of courage and generosity in the history of Islam.",
+      tittle: "Hamzah bin Abdul Muthalib",
+      list1: "Paman Nabi yang dijuluki 'Singa Allah'.",
+      list2: "Pemimpin para syuhada (Sayyidus Syuhada).",
+      list3: "Pelindung terdepan dakwah di masa sulit.",
+      text1: "Hamzah (RA) adalah paman sekaligus saudara sepersusuan Nabi Muhammad (SAW) yang sangat berani.",
+      text2: "Beliau masuk Islam setelah melihat Nabi dihina, dan sejak saat itu menjadi pelindung terdepan dakwah.",
+      text3: "Dalam Pertempuran Badr, beliau menunjukkan kepahlawanan yang luar biasa dengan menghancurkan barisan depan musuh.",
+      text4: "Gugur sebagai syahid dalam Pertempuran Uhud karena serangan tombak dari belakang oleh Wahsyi.",
+      text5: "Nabi sangat bersedih atas kepergiannya dan memberikan gelar kehormatan tertinggi kepadanya.",
+      text6: "Warisannya adalah keberanian tanpa pamrih demi tegaknya agama Allah di muka bumi.",
+      image: "https://images.unsplash.com/photo-1595261821422-79354eef588b?q=80&w=1000"
     },
     {
       id: 5,
-      tittle: "Zubair ibn Al-Awwam",
-      list1:
-        "Who was Zubair ibn Al-Awwam and what is his significance in Islam?",
-      list2:
-        "How did Zubair ibn Al-Awwam contribute to the early Islamic battles?",
-      list3: "What are some notable qualities of Zubair ibn Al-Awwam?",
-      text1:
-        "Zubair ibn Al-Awwam (RA) was one of the closest companions of Prophet Muhammad (PBUH) and a member of the Ashara Mubashshara. He was the Prophet’s cousin and among the first converts to Islam.",
-      text2:
-        "Known for his valor and combat skills, Zubair played a crucial role in the early battles of Islam, including Badr and Uhud, where he fought courageously for the Muslim cause.",
-      text3:
-        "Zubair was deeply committed to justice and truth, characteristics that made him a trusted figure among the Sahaba.",
-      text4:
-        "He was known for his strong faith and adherence to Islamic principles, even under extreme hardship and persecution during the early days of Islam.",
-      text5:
-        "Zubair was martyred in 656 CE during the Battle of the Camel. His steadfastness and bravery are celebrated in Islamic history.",
-      text6:
-        "He is buried in Basra, Iraq. Zubair’s dedication to Islam and his sacrifices remain an inspiration for Muslims.",
+      tittle: "Bilal bin Rabah",
+      list1: "Muazin pertama dalam sejarah Islam.",
+      list2: "Simbol keteguhan iman dan kesetaraan Islam.",
+      list3: "Budak Habasyah yang dibebaskan Abu Bakar.",
+      text1: "Bilal bin Rabah (RA) adalah sosok simbol keteguhan iman dan kesetaraan dalam Islam yang luar biasa.",
+      text2: "Meskipun disiksa secara brutal, beliau tetap teguh mempertahankan keyakinannya 'Ahad! Ahad!'.",
+      text3: "Suaranya yang merdu terpilih untuk memanggil umat manusia melakukan shalat setiap waktu.",
+      text4: "Beliau selalu mendampingi Nabi dan menjadi bendahara umum umat Islam di Madinah.",
+      text5: "Setelah wafatnya Nabi, Bilal tak sanggup lagi mengumandangkan azan karena kerinduan yang mendalam.",
+      text6: "Wafat di Damaskus, meninggalkan warisan tentang kemenangan iman atas penindasan.",
+      image: "https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=1000"
     },
     {
       id: 6,
-      tittle: "Abdur-Rahman ibn Awf",
-      list1:
-        "Who was Abdur-Rahman ibn Awf and what is his significance in Islam?",
-      list2:
-        "How did Abdur-Rahman ibn Awf contribute to the Muslim community financially?",
-      list3: "What are some key virtues of Abdur-Rahman ibn Awf?",
-      text1:
-        "Abdur-Rahman ibn Awf (RA) was one of the wealthiest companions of Prophet Muhammad (PBUH) and a member of the Ashara Mubashshara. He accepted Islam in its early days and migrated to both Abyssinia and Madinah.",
-      text2:
-        "He was known for his generosity, frequently using his wealth to support the Muslim community, including funding military expeditions and helping the poor.",
-      text3:
-        "Abdur-Rahman exemplified honesty and humility. Despite his wealth, he lived a simple life and never let material possessions distract him from his faith.",
-      text4:
-        "He played a significant role in the spread of Islam through his business ethics and was instrumental in uniting the Muhajirun (migrants) and Ansar (helpers) in Madinah.",
-      text5:
-        "Abdur-Rahman ibn Awf passed away in 652 CE in Madinah. His charitable deeds and loyalty to Islam are widely celebrated.",
-      text6:
-        "He is buried in Jannat al-Baqi cemetery in Madinah. His life serves as a model of generosity and piety for Muslims.",
+      tittle: "Khalid bin Walid",
+      list1: "Pedang Allah yang Terhunus (Saifullah).",
+      list2: "Jenderal yang tak pernah kalah 100+ perang.",
+      list3: "Penakluk Bizantium dan Persia.",
+      text1: "Khalid bin Walid (RA) adalah panglima perang terbesar dalam sejarah Islam yang sangat brilian.",
+      text2: "Setelah masuk Islam, beliau mendedikasikan seluruh ilmu militernya untuk membela agama Allah.",
+      text3: "Nabi memberinya gelar Saifullah setelah kehebatannya di Pertempuran Mut'ah yang luar biasa.",
+      text4: "Beliau dikenal sangat rendah hati; tetap berjuang sebagai prajurit biasa setelah diberhentikan.",
+      text5: "Keinginannya untuk gugur di medan perang tak terwujud karena beliau selalu memenangkan setiap perang.",
+      text6: "Wafat pada 642 M dengan tubuh penuh luka bekas perjuangan membela tauhid.",
+      image: "https://images.unsplash.com/photo-1518335016008-629fac36f1c7?q=80&w=1000"
     },
     {
       id: 7,
-      tittle: "Sa’d ibn Abi Waqqas",
-      list1:
-        "Who was Sa’d ibn Abi Waqqas and what is his significance in Islam?",
-      list2: "What role did Sa’d ibn Abi Waqqas play in the spread of Islam?",
-      list3: "What are some notable qualities of Sa’d ibn Abi Waqqas?",
-      text1:
-        "Sa’d ibn Abi Waqqas (RA) was a maternal uncle of Prophet Muhammad (PBUH) and one of the first people to embrace Islam. He is also among the Ashara Mubashshara.",
-      text2:
-        "He is renowned for his leadership in the Battle of Qadisiyyah, where the Muslim army defeated the Persian Empire, marking a significant expansion of Islamic territory.",
-      text3:
-        "Sa’d was known for his excellent archery skills, earning him recognition as one of the finest archers in the Muslim army.",
-      text4:
-        "He was deeply devoted to Islam and remained steadfast in his faith even when his family opposed him for accepting Islam.",
-      text5:
-        "Sa’d ibn Abi Waqqas passed away in 674 CE and was buried in Madinah. His leadership and contributions to the spread of Islam are highly regarded.",
-      text6:
-        "He is buried in Madinah. Sa’d’s courage and loyalty continue to inspire Muslims worldwide.",
+      tittle: "Salman Al-Farisi",
+      list1: "Pencetus parit di Perang Khandaq.",
+      list2: "Pencari kebenaran lintas agama.",
+      list3: "Gubernur Al-Mada'in yang bersahaja.",
+      text1: "Salman Al-Farisi (RA) adalah sahabat yang menempuh perjalanan jauh dari Persia demi mencari nabi akhir zaman.",
+      text2: "Idenya menggali parit dalam Perang Khandaq menjadi penentu kemenangan umat Islam melawan sekutu Ahzab.",
+      text3: "Beliau dianggap sebagai bagian dari Ahlul Bait karena kedekatan dan kemuliaan ilmunya.",
+      text4: "Sebagai gubernur, beliau tetap hidup sangat sederhana dan mencari nafkah dengan menganyam keranjang.",
+      text5: "Beliau dikenal karena keluasan ilmunya dan pemahamannya tentang kitab-kitab terdahulu.",
+      text6: "Wafat di Mada'in, Irak, setelah kehidupan panjang yang penuh dengan pencarian cahaya Ilahi.",
+      image: "https://images.unsplash.com/photo-1597935258735-e254c1839512?q=80&w=1000"
     },
     {
       id: 8,
-      tittle: "Muadh ibn Jabal",
-      list1: "Who was Muadh ibn Jabal and what is his significance in Islam?",
-      list2: "What role did Muadh ibn Jabal play in teaching Islam?",
-      list3: "What are some key virtues of Muadh ibn Jabal?",
-      text1:
-        "Muadh ibn Jabal (RA) was a companion of Prophet Muhammad (PBUH) known for his deep knowledge of the Quran and Fiqh (Islamic jurisprudence).",
-      text2:
-        "The Prophet (PBUH) sent Muadh to Yemen as a teacher and judge, where he helped spread Islam and establish justice.",
-      text3:
-        "Muadh was described by the Prophet (PBUH) as the most knowledgeable of the Halal (permissible) and Haram (forbidden) among the companions.",
-      text4:
-        "He was known for his wisdom, eloquence, and dedication to Islamic education, often mentoring others in the faith.",
-      text5:
-        "Muadh ibn Jabal passed away in 639 CE during the plague of Amwas in Syria. His contributions to Islamic knowledge and governance remain significant.",
-      text6:
-        "He is buried in Jordan. Muadh’s role as a teacher and scholar of Islam is honored by Muslims worldwide.",
+      tittle: "Abdurrahman bin Auf",
+      list1: "Salah satu dari 10 orang yang dijanjikan surga.",
+      list2: "Konglomerat Muslim yang sangat dermawan.",
+      list3: "Sangat ahli dalam berdagang dan bisnis.",
+      text1: "Abdurrahman bin Auf (RA) adalah sahabat yang diberkahi kecerdasan finansial luar biasa untuk membela Islam.",
+      text2: "Saat hijrah ke Madinah tanpa membawa harta, beliau mulai berdagang dan dalam waktu singkat menjadi sangat kaya.",
+      text3: "Beliau menyumbangkan seluruh kafilah dagangnya yang berisi ratusan unta untuk kaum miskin di Madinah.",
+      text4: "Ketakwaannya membuat beliau sangat takut akan hisab hartanya di akhirat kelak.",
+      text5: "Beliau adalah sosok rendah hati yang selalu mendahulukan kepentingan umat di atas kepentingan pribadinya.",
+      text6: "Wafat pada 652 M, meninggalkan warisan kedermawanan yang tak tertandingi dalam sejarah.",
+      image: "https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1000"
     },
-
     {
       id: 9,
-      tittle: "Bilal ibn Rabah",
-      list1: "Who was Bilal ibn Rabah and what is his significance in Islam?",
-      list2:
-        "What role did Bilal ibn Rabah play as the first Mu’azzin of Islam?",
-      list3: "What are some key virtues of Bilal ibn Rabah?",
-      text1:
-        "Bilal ibn Rabah (RA) was an Ethiopian companion of Prophet Muhammad (PBUH) and among the earliest converts to Islam. He is famously known as the first Mu’azzin (caller to prayer) in Islam.",
-      text2:
-        "Bilal’s unwavering faith and resilience under severe persecution make him an iconic figure in Islamic history. Despite being tortured for accepting Islam, he never renounced his faith.",
-      text3:
-        "The Prophet (PBUH) chose Bilal as the Mu’azzin due to his melodious and powerful voice. He delivered the Adhan (call to prayer) with deep devotion and sincerity.",
-      text4:
-        "Bilal was known for his humility and dedication to serving the Muslim community. He remained close to the Prophet (PBUH) and actively participated in key battles, including Badr and Uhud.",
-      text5:
-        "After the Prophet’s passing, Bilal stopped calling the Adhan in Madinah out of grief but later gave a memorable Adhan in Jerusalem during Umar ibn Al-Khattab’s rule.",
-      text6:
-        "Bilal ibn Rabah passed away in 640 CE in Damascus, Syria. His legacy as a symbol of faith, perseverance, and equality remains profound in Islamic history.",
+      tittle: "Saad bin Abi Waqqas",
+      list1: "Orang pertama yang melepaskan panah di jalan Allah.",
+      list2: "Penakluk Persia dalam Perang Qadisiyah.",
+      list3: "Doanya selalu dikabulkan oleh Allah SWT.",
+      text1: "Saad bin Abi Waqqas (RA) adalah pemuda pemberani yang merupakan paman Nabi dari jalur ibu.",
+      text2: "Beliau adalah penembak jitu yang kehebatannya diakui langsung oleh Rasulullah SAW dalam perang.",
+      text3: "Jasa terbesarnya adalah memimpin pasukan Muslim menaklukkan kekaisaran Persia yang sangat besar.",
+      text4: "Beliau membangun kota Kufah sebagai pusat pemerintahan dan militer Islam di wilayah Timur.",
+      text5: "Meskipun berstatus panglima besar, beliau adalah sosok yang sangat takut dan tunduk kepada perintah Allah.",
+      text6: "Wafat sebagai sahabat terakhir dari kalangan Muhajirin yang meninggal dunia.",
+      image: "https://images.unsplash.com/photo-1537772331501-196d27453531?q=80&w=1000"
     },
     {
       id: 10,
-      tittle: "Khalid ibn Al-Walid",
-      list1:
-        "Who was Khalid ibn Al-Walid and what is his significance in Islam?",
-      list2:
-        "What role did Khalid ibn Al-Walid play in the military campaigns of Islam?",
-      list3: "What are some key achievements of Khalid ibn Al-Walid?",
-      text1:
-        "Khalid ibn Al-Walid (RA), also known as 'The Sword of Allah' (Saifullah), was a prominent companion of Prophet Muhammad (PBUH) and a legendary military commander in Islamic history.",
-      text2:
-        "Khalid accepted Islam after initially opposing it. After his conversion, he became one of the most skilled and trusted generals of the Muslim army.",
-      text3:
-        "He played a decisive role in major battles, including the Battle of Mu'tah, the conquest of Makkah, and the Battle of Yarmouk, where his strategies led to significant victories for the Muslims.",
-      text4:
-        "Khalid was known for his courage, leadership, and deep faith. His military tactics are studied and admired even today.",
-      text5:
-        "He passed away in 642 CE in Homs, Syria. Despite his military success, Khalid lived a modest life, attributing his victories to Allah’s help.",
-      text6:
-        "Khalid ibn Al-Walid is buried in Homs, Syria. His legacy as a fearless warrior and loyal servant of Islam is celebrated worldwide.",
+      tittle: "Abu Ubaidah bin al-Jarrah",
+      list1: "Kepercayaan Umat (Aminul Ummah).",
+      list2: "Salah satu dari 10 yang dijanjikan surga.",
+      list3: "Panglima utama penaklukan wilayah Syam.",
+      text1: "Abu Ubaidah (RA) adalah sosok yang sangat dipercaya Nabi karena integritas dan kejujurannya yang sempurna.",
+      text2: "Beliau dikenal karena kesabarannya yang luar biasa dan dedikasinya yang tak goyah untuk dakwah Islam.",
+      text3: "Di masa Khalifah Umar, beliau memimpin penaklukan Baitul Maqdis dan wilayah Syam dari Bizantium.",
+      text4: "Beliau menolak untuk meninggalkan pasukannya saat wabah menyerang demi kebersamaan.",
+      text5: "Kematian beliau karena wabah dianggap sebagai kesyahidan yang mulia di sisi Allah SWT.",
+      text6: "Wafat pada 639 M dan dihormati sebagai salah satu pilar utama kejayaan awal Islam.",
+      image: "https://images.unsplash.com/photo-1554188248-986adbb73be4?q=80&w=1000"
     },
     {
       id: 11,
-      tittle: "Abu Ubaidah ibn Al-Jarrah",
-      list1:
-        "Who was Abu Ubaidah ibn Al-Jarrah and what is his significance in Islam?",
-      list2:
-        "What role did Abu Ubaidah ibn Al-Jarrah play in the spread of Islam?",
-      list3: "What are some key virtues of Abu Ubaidah ibn Al-Jarrah?",
-      text1:
-        "Abu Ubaidah ibn Al-Jarrah (RA) was a close companion of Prophet Muhammad (PBUH) and is regarded as one of the ten Sahaba promised Paradise (Ashara Mubashshara). He accepted Islam in its early days.",
-      text2:
-        "He was appointed as the commander of the Muslim army in several campaigns, including the conquest of Syria and Palestine, where his leadership brought significant victories.",
-      text3:
-        "Abu Ubaidah was known for his modesty, humility, and strong sense of justice. The Prophet (PBUH) referred to him as the 'Amin' (trustworthy) of the Ummah.",
-      text4:
-        "He played a pivotal role in uniting and guiding the Muslim community during the early Caliphate, earning immense respect for his integrity and leadership.",
-      text5:
-        "Abu Ubaidah passed away in 639 CE during the plague of Amwas in Syria. His leadership and unwavering faith continue to inspire Muslims.",
-      text6:
-        "He is buried in Jordan. Abu Ubaidah’s life exemplifies the qualities of trustworthiness and dedication to Islam.",
-    },
+      tittle: "Thalhah bin Ubaidillah",
+      list1: "Burung Elang Hari Uhud.",
+      list2: "Penyelamat Nabi dalam kritis perang Uhud.",
+      list3: "Digelari 'Thalhah si Dermawan' oleh Nabi.",
+      text1: "Thalhah (RA) adalah pahlawan Uhud yang menjadikan tubuhnya sebagai perisai hidup bagi Rasulullah SAW.",
+      text2: "Beliau menderita puluhan luka tusukan dan tebasan demi melindungi Nabi dari serangan bertubi-tubi musuh.",
+      text3: "Tangan beliau menjadi cacat permanen karena menepis pedang yang diarahkan kepada Nabi.",
+      text4: "Selain pejuang hebat, beliau adalah pebisnis sukses yang membagikan hartanya bak air mengalir.",
+      text5: "Nabi bersabda bahwa siapa yang ingin melihat syahid yang berjalan di bumi, lihatlah Thalhah.",
+      text6: "Wafat sebagai syahid dalam Perang Jamal pada 656 M.",
+      image: "https://images.unsplash.com/photo-1518335016008-629fac36f1c7?q=80&w=1000"
+    }
   ];
 
+  const filteredSahaba = sahabaList.filter(item =>
+    item.tittle.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
-    <>
-      <Nav pageName="Companions" />
-      <div className="container">
-        <div className="p-2">
-          <div className="categories">
-            {callCategories.map((callCategory) => (
-              <div className="" key={callCategory.id}>
-                <Category
-                  tittle={callCategory.tittle}
-                  list1={callCategory.list1}
-                  list2={callCategory.list2}
-                  list3={callCategory.list3}
-                  text1={callCategory.text1}
-                  text2={callCategory.text2}
-                  text3={callCategory.text3}
-                  text4={callCategory.text4}
-                  text5={callCategory.text5}
-                  text6={callCategory.text6}
-                />
-              </div>
+    <div className="min-h-screen theme-bg pb-20">
+      <Nav pageName="Kisah Sahabat Nabi" />
+
+      <div className="container mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto space-y-16">
+          <div className="text-center space-y-4">
+            <h1 className="text-5xl md:text-8xl font-black tracking-tighter uppercase leading-none">
+              Generasi <span className="text-emerald-500">Terbaik.</span>
+            </h1>
+            <p className="text-neutral-500 dark:text-neutral-400 font-medium text-lg max-w-2xl mx-auto">
+              Menelusuri jejak perjuangan, keteguhan iman, dan kemuliaan akhlak para sahabat dalam membela dakwah Rasulullah SAW.
+            </p>
+          </div>
+
+          <div className="relative max-w-2xl mx-auto">
+            <FontAwesomeIcon icon={faSearch} className="absolute left-8 top-1/2 -translate-y-1/2 text-neutral-400" />
+            <input
+              type="text"
+              placeholder="Cari nama sahabat..."
+              className="w-full pl-16 pr-8 py-6 rounded-full border theme-card focus:ring-4 focus:ring-emerald-500/20 outline-none transition-all shadow-2xl text-lg font-medium"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {filteredSahaba.map((item) => (
+              <SahabaCard key={item.id} item={item} />
             ))}
           </div>
+
+          {filteredSahaba.length === 0 && (
+            <div className="text-center py-32 space-y-6">
+              <div className="w-24 h-24 bg-neutral-100 dark:bg-neutral-800 rounded-[2rem] flex items-center justify-center mx-auto text-neutral-300">
+                <FontAwesomeIcon icon={faUser} size="3x" />
+              </div>
+              <p className="text-xl text-neutral-500 font-black uppercase tracking-widest">Sahabat tidak ditemukan</p>
+            </div>
+          )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

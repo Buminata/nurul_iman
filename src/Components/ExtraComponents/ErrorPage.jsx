@@ -44,9 +44,9 @@ const ErrorPage = () => {
     <div style={styles.container}>
       <h1 style={styles.errorCode}>404</h1>
       <p style={styles.message}>
-        Oops! The page you're looking for doesn't exist.
+        Waduh! Halaman yang Anda cari tidak ditemukan.
       </p>
-      <NavLink to="/"><button style={styles.button}>Go Home</button></NavLink>
+      <NavLink to="/"><button style={styles.button}>Kembali ke Beranda</button></NavLink>
     </div>
   );
 };

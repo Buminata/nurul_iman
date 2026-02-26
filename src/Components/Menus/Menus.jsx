@@ -1,78 +1,45 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faHome,
-  faEye,
-  faMusic,
-  faVideo,
-  faBookOpenReader,
-  faImages,
-} from "@fortawesome/free-solid-svg-icons";
-// import { faEye } from '@fortawesome/free-regular-svg-icons';
-
-import "./Menus.css";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import { Home, Lightbulb, Music, Video, Image as ImageIcon } from "lucide-react";
 
 function Menus() {
   const menusItems = [
-    {
-      objectId: 1,
-      src: faHome,
-      name: "Home",
-      path: "/",
-    },
-    {
-      objectId: 2,
-      src: faEye,
-      name: "Byte",
-      path: "/bytes",
-    },
-    {
-      objectId: 3,
-      src: faMusic,
-      name: "Music",
-      path: "/music",
-    },
-    {
-      objectId: 4,
-      src: faVideo,
-      name: "Video",
-      path: "/videos",
-    },
-    {
-      objectId: 5,
-      src: faImages,
-      name: "Photo",
-      path: "/islamicImages",
-    },
+    { objectId: 1, icon: Home, name: "Beranda", path: "/" },
+    { objectId: 2, icon: Lightbulb, name: "Inspirasi", path: "/bytes" },
+    { objectId: 3, icon: Music, name: "Musik", path: "/music" },
+    { objectId: 4, icon: Video, name: "Video", path: "/videos" },
+    { objectId: 5, icon: ImageIcon, name: "Foto", path: "/islamicImages" },
   ];
 
   return (
-    <>
-      <div className="menus">
-        {menusItems.map((menusItem) => (
+    <nav className="bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl px-2 pb-safe border-t border-neutral-200 dark:border-neutral-800">
+      <div className="flex justify-around items-center h-16 max-w-md mx-auto">
+        {menusItems.map(({ objectId, icon: Icon, name, path }) => (
           <NavLink
-            key={menusItem.objectId}
-            to={menusItem.path}
-            exact
-            activeClassName=" "
-            style={({ isActive }) => {
-              return {
-                fontWeight: isActive ? "bold" : "",
-                color: isActive ? "#1eb7f6" : "#d0d0d0", //a235g
-                borderTop: isActive ? "2px solid white" : "",
-              };
-            }}
+            key={objectId}
+            to={path}
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center gap-1 min-w-[64px] transition-all duration-300 ${isActive ? "text-emerald-500" : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100"
+              }`
+            }
           >
-            <div className="menus-item">
-              <span style={{ textAlign: "center", lineHeight: 0.7, display: "block" }}>
-                <FontAwesomeIcon icon={menusItem.src} />
-                <span style={{ fontSize: "14px" }}>{menusItem.name}</span>
-              </span>
-            </div>
+            {({ isActive }) => (
+              <>
+                <div className={`relative p-1.5 rounded-xl transition-all duration-300 ${isActive ? "bg-emerald-500/10" : ""
+                  }`}>
+                  <Icon size={20} className={isActive ? "scale-110" : "scale-100"} />
+                  {isActive && (
+                    <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+                  )}
+                </div>
+                <span className="text-[10px] font-bold tracking-tight uppercase">
+                  {name}
+                </span>
+              </>
+            )}
           </NavLink>
         ))}
       </div>
-    </>
+    </nav>
   );
 }
 

@@ -1,11 +1,9 @@
 import { useState } from "react";
-
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faAngleDown, faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { X, ArrowLeft, BookOpen, Quote, Sparkles, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import Nav from "../Navbar/Nav";
-import { text } from "@fortawesome/fontawesome-svg-core";
 
-let CardDetails = ({
+const CardDetails = ({
   tittle,
   subTittle,
   text,
@@ -17,88 +15,99 @@ let CardDetails = ({
   closePage,
 }) => {
   return (
-    <>
-      <section
-        style={{ overflowY: "scroll" }}
-        className="openPagesFixComponent"
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="absolute inset-0 bg-black/60 backdrop-blur-md"
+        onClick={closePage}
+      />
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.9, opacity: 0, y: 20 }}
+        className="relative w-full max-w-2xl bg-white dark:bg-neutral-900 rounded-[3rem] p-8 md:p-12 shadow-2xl overflow-y-auto max-h-[90vh] space-y-8"
       >
-        <div className="itsCloseNav">
-          <FontAwesomeIcon
-            onClick={closePage}
-            className="fs-1"
-            style={{ cursor: "pointer" }}
-            icon={faArrowLeft}
-          />
+        <button
+          onClick={closePage}
+          className="absolute top-8 right-8 p-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-full transition-colors"
+        >
+          <X size={24} />
+        </button>
+
+        <div className="space-y-8">
+          <div className="text-center space-y-2">
+            <h3 className="text-5xl font-arabic text-emerald-500 mb-2">{tittle}</h3>
+            <h4 className="text-2xl font-black tracking-tight">{subTittle}</h4>
+          </div>
+
+          <div className="relative p-8 rounded-[2.5rem] bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-100 dark:border-neutral-800 italic">
+            <Quote className="absolute top-6 left-6 text-emerald-500/20" size={40} />
+            <div className="space-y-6 relative z-10">
+              <p className="text-2xl font-arabic text-right leading-loose" dir="rtl">{text}</p>
+              <p className="text-neutral-600 dark:text-neutral-300 font-medium text-center leading-relaxed">
+                "{text2}"
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 text-emerald-500 font-black uppercase tracking-widest text-xs px-2">
+              <Sparkles size={14} />
+              Manfaat & Hikmah
+            </div>
+            <div className="grid gap-3">
+              {[list1, list2, list3, list4].map((item, idx) => (
+                <div key={idx} className="flex gap-4 p-5 rounded-2xl bg-white dark:bg-neutral-800 shadow-sm border border-neutral-100 dark:border-neutral-700/50 group hover:border-emerald-500/30 transition-colors">
+                  <CheckCircle2 className="shrink-0 text-emerald-500" size={20} />
+                  <p className="text-neutral-600 dark:text-neutral-400 font-medium leading-relaxed">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-
-        <div className="container">
-          <div className="text-center py-3 fw-bold">
-            <p style={{ fontSize: "40px" }}>{tittle}</p>
-            <p className="fs-3">{subTittle}</p>
-          </div>
-          <div
-            style={{
-              // height: "300px",
-              boxShadow: "0 0 15px 3px rgba(125, 125, 125, 0.1)",
-              fontSize: "24px",
-              padding: "15px",
-              // textAlign: "justify",
-              textAlign: "center",
-              margin: "15px 0",
-            }}
-          >
-            <p>{text}</p>
-          </div>
-
-          <h3 className="py-3">Translation:</h3>
-
-          <div>
-            <p className="fs-5">{text2}</p>
-          </div>
-
-          <h3 className="py-3">Benifits:</h3>
-
-          <ul id="corePageUl">
-            <li>{list1}</li>
-            <li>{list2}</li>
-            <li>{list3}</li>
-            <li>{list4}</li>
-          </ul>
-        </div>
-      </section>
-    </>
+      </motion.div>
+    </div>
   );
 };
 
-let Card = ({ tittle, subTittle, text, text2, list1, list2, list3, list4 }) => {
+const Card = ({ tittle, subTittle, text, text2, list1, list2, list3, list4 }) => {
   const [cardDetailsOpen, SetCardDetailsOpen] = useState(false);
-  const handleDetails = () => {
-    SetCardDetailsOpen(true);
-  };
-  const closeDetails = () => {
-    SetCardDetailsOpen(false);
-  };
 
   return (
     <>
-      <div onClick={handleDetails} className="wikpedia-services">
-        <h4>{subTittle}</h4>
-        <FontAwesomeIcon style={{ fontSize: "20px" }} icon={faAngleDown} />
+      <div
+        onClick={() => SetCardDetailsOpen(true)}
+        className="group relative p-8 rounded-[2rem] theme-card border transition-all hover:shadow-2xl hover:-translate-y-2 cursor-pointer flex flex-col items-center justify-center space-y-4"
+      >
+        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+          <BookOpen size={28} />
+        </div>
+        <div className="text-center">
+          <p className="text-2xl font-arabic text-emerald-500 mb-1">{tittle}</p>
+          <h4 className="text-xl font-black tracking-tight">{subTittle}</h4>
+        </div>
+        <div className="pt-2 opacity-50 group-hover:opacity-100 transition-opacity">
+          <div className="w-8 h-1 bg-emerald-500/30 rounded-full mx-auto" />
+        </div>
       </div>
 
-      {cardDetailsOpen && (
-        <CardDetails
-          tittle={tittle}
-          subTittle={subTittle}
-          text={text}
-          text2={text2}
-          list1={list1}
-          list2={list2}
-          list3={list3}
-          list4={list4}
-          closePage={closeDetails}
-        />
-      )}
+      <AnimatePresence>
+        {cardDetailsOpen && (
+          <CardDetails
+            tittle={tittle}
+            subTittle={subTittle}
+            text={text}
+            text2={text2}
+            list1={list1}
+            list2={list2}
+            list3={list3}
+            list4={list4}
+            closePage={() => SetCardDetailsOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };
@@ -108,401 +117,388 @@ let CoreTeachings = () => {
     {
       id: 0,
       tittle: "الصلاة",
-      subTittle: "Salah",
+      subTittle: "Shalat",
       text: "إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًۭا مَّوْقُوتًۭا",
       text2:
-        "Indeed, prayer has been decreed upon the believers a decree of specified times.",
+        "Sesungguhnya shalat itu adalah fardhu yang ditentukan waktunya atas orang-orang yang beriman.",
       list1:
-        "Strengthens Connection with Allah: Salah is a direct way to communicate with Allah and seek His guidance and mercy.",
+        "Memperkuat Hubungan dengan Allah: Shalat adalah cara langsung untuk berkomunikasi dengan Allah dan memohon petunjuk serta rahmat-Nya.",
       list2:
-        "Purifies the Soul: It helps cleanse the heart of sins and keeps one spiritually grounded.",
+        "Mensucikan Jiwa: Membantu membersihkan hati dari dosa dan menjaga diri agar tetap terikat secara spiritual.",
       list3:
-        "Instills Discipline: The punctuality of Salah teaches time management and consistency.",
-      list4: `Protects from Evil: Regular prayer helps one stay away from immoral acts and sins, as mentioned in (Surah Al-Ankabut, 29:45):
-"Indeed, prayer prohibits immorality and wrongdoing."`,
+        "Menanamkan Disiplin: Ketepatan waktu dalam shalat mengajarkan manajemen waktu dan konsistensi.",
+      list4: `Melindungi dari Perbuatan Keji: Shalat yang teratur membantu menjauhkan diri dari perbuatan buruk, seperti dalam (Surah Al-Ankabut, 29:45): "Sesungguhnya shalat itu mencegah dari (perbuatan) keji dan mungkar."`,
     },
 
     {
       id: 1,
       tittle: "الصوم",
-      subTittle: "Sawm",
+      subTittle: "Puasa (Sawm)",
       text: "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
       text2:
-        "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous.",
+        "Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-orang sebelum kamu agar kamu bertakwa.",
       list1:
-        "Increases Taqwa (Piety): Fasting helps Muslims develop a stronger consciousness of Allah.",
+        "Meningkatkan Takwa: Puasa membantu Muslim mengembangkan kesadaran yang lebih kuat kepada Allah.",
       list2:
-        "Self-Discipline: It teaches self-control and patience by abstaining from food, drink, and sinful behavior.",
+        "Disiplin Diri: Mengajarkan pengendalian diri dan kesabaran dengan menahan diri dari makan, minum, dan perilaku dosa.",
       list3:
-        "Spiritual Cleansing: Fasting purifies the soul and helps believers focus on worship and good deeds.",
+        "Pembersihan Spiritual: Puasa menyucikan jiwa dan membantu orang beriman fokus pada ibadah dan amal saleh.",
       list4:
-        "Health Benefits: Encourages detoxification and gives the digestive system a rest.",
+        "Manfaat Kesehatan: Mendorong detoksifikasi dan memberikan istirahat bagi sistem pencernaan.",
     },
 
     {
       id: 2,
       tittle: "الزكاة",
-      subTittle: "Zakah",
-      text: "خُذْ مِنْ أَمْوَٰلِهِمْ صَدَقَةًۭ تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَوٰتَكَ سَكَنٌۭ لَّهُمْ ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
+      subTittle: "Zakat",
+      text: "خُذْ مِنْ أَمْوَٰلِهِمْ صَدَقَةًۭ تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَوٰتَكَ سَكَنٌۭ لَّهم ۗ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
       text2:
-        "Take, [O Muhammad], from their wealth a charity by which you purify them and cause them increase, and invoke [Allah's blessings] upon them. Indeed, your invocations are reassurance for them. And Allah is Hearing and Knowing.",
+        "Ambillah zakat dari sebagian harta mereka, dengan zakat itu kamu membersihkan dan mensucikan mereka dan berdoalah untuk mereka. Sesungguhnya doa kamu itu (menjadi) ketenteraman jiwa bagi mereka. Dan Allah Maha Mendengar lagi Maha Mengetahui.",
       list1:
-        "Purifies Wealth and Soul: Zakah cleanses a person's wealth and helps develop humility and generosity.",
+        "Menyucikan Harta dan Jiwa: Zakat membersihkan harta seseorang dan membantu mengembangkan kerendahan hati serta kedermawanan.",
       list2:
-        "Reduces Poverty: It aids the poor and needy, promoting social welfare and reducing economic disparity.",
+        "Mengurangi Kemiskinan: Membantu kaum miskin dan membutuhkan, mempromosikan kesejahteraan sosial dan mengurangi kesenjangan ekonomi.",
       list3:
-        "Strengthens Community Bonds: Sharing wealth creates solidarity and empathy within the Muslim community.",
+        "Memperkuat Ikatan Komunitas: Berbagi harta menciptakan solidaritas dan empati dalam komunitas Muslim.",
       list4:
-        "Brings Barakah (Blessing): Giving Zakah increases blessings in one’s wealth, as Allah promises to multiply what is spent in His cause.",
+        "Mendatangkan Berkah: Memberikan Zakat meningkatkan keberkahan dalam harta seseorang, sebagaimana Allah berjanji untuk melipatgandakan apa yang dinafkahkannya.",
     },
 
     {
       id: 3,
       tittle: "حقوق الجار",
-      subTittle: "Rights of Neighbors",
+      subTittle: "Hak-Hak Tetangga",
       text: "مَا زَالَ جِبْرِيلُ يُوصِينِي بِالْجَارِ حَتَّىٰ ظَنَنْتُ أَنَّهُ سَيُورِّثُهُ.",
       text2:
-        "The angel Jibril kept recommending the neighbor to me so much that I thought he would make him inherit.",
+        "Malaikat Jibril senantiasa berwasiat kepadaku tentang tetangga, sampai aku mengira bahwa ia akan menjadikannya sebagai ahli waris.",
       list1:
-        "Promotes Compassion and Empathy: Respecting neighbors encourages understanding, kindness, and empathy within the community.",
+        "Mempromosikan Kasih Sayang dan Empati: Menghormati tetangga mendorong pengertian, kebaikan, dan empati dalam masyarakat.",
       list2:
-        "Strengthens Social Bonds: Good neighborly relations contribute to a peaceful and supportive environment.",
+        "Memperkuat Ikatan Sosial: Hubungan tetangga yang baik berkontribusi pada lingkungan yang damai dan saling mendukung.",
       list3:
-        "Increases Rewards in the Hereafter: Treating neighbors with respect and kindness brings rewards from Allah.",
+        "Meningkatkan Pahala: Memperlakukan tetangga dengan hormat dan ramah membawakan pahala dari Allah.",
       list4:
-        "Prevents Conflict and Disputes: Respecting the rights of others helps prevent disagreements and maintains harmony.",
+        "Mencegah Konflik: Menghargai hak orang lain membantu mencegah perselisihan dan menjaga keharmonisan.",
     },
 
     {
       id: 4,
       tittle: " الجهاد في الإسلام",
-      subTittle: "Jihad in Islam",
+      subTittle: "Jihad dalam Islam",
       text: "وَجَاهِدُوا۟ فِى سَبِيلِ ٱللَّهِ بِأَمْوَٰلِكُمْ وَأَنفُسِكُمْ ۚ ذَٰلِكُمْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
       text2:
-        "And fight in the cause of Allah with your wealth and your lives. That is better for you, if you only knew.",
+        "Dan berjihadlah di jalan Allah dengan hartamu dan jiwamu. Yang demikian itu lebih baik bagimu, jika kamu mengetahui.",
       list1:
-        "Strengthens Faith: Jihad, when done for the sake of Allah, strengthens a Muslim’s commitment and faith.",
+        "Memperkuat Iman: Jihad, bila dilakukan karena Allah, memperkuat komitmen dan iman seorang Muslim.",
       list2:
-        "Defends the Ummah: Jihad can protect the Muslim community from external threats and oppression.",
+        "Membela Ummat: Jihad dapat melindungi komunitas Muslim dari ancaman eksternal dan penindasan.",
       list3:
-        "Purifies the Soul: It serves as a means of self-purification and striving for higher virtues, including patience and sacrifice.",
+        "Menyucikan Jiwa: Berfungsi sebagai sarana pembersihan diri dan perjuangan demi kebajikan yang lebih tinggi, termasuk kesabaran dan pengorbanan.",
       list4:
-        "Earns Great Reward: Engaging in jihad for Allah's sake leads to immense spiritual rewards and closeness to Allah in the Hereafter.",
-    },
-
-    {
-      id: 5,
-      tittle: "",
-      subTittle: "Sayyid al-Istighfar",
-      text: " ",
-      text2: " ",
-      list1: " ",
-      list2: " ",
-      list3: " ",
-      list4: ``,
+        "Mendapatkan Pahala Besar: Melakukan jihad di jalan Allah membawakan pahala spiritual yang besar dan kedekatan kepada Allah di Akhirat.",
     },
 
     {
       id: 6,
       tittle: " احترام الوالدين",
-      subTittle: "Respect for Parents",
+      subTittle: "Menghormati Orang Tua",
       text: "وَقَضىٰ رَبُّكَ أَلّا تَعبُدوا۟ إِلّا إِيّاهُ وَبِالوالِدَينِ إِحسانًۭا إِمَّا يَبلُغَنَّ عِندَكَ الكِبَرَ أَحَدُهُما أَو كِلاهُما فَلَا تَقُل لَهُما أُفٍّ وَلا تَنهَرهُما وَقُل لَهُما قَولًۭا كَرِيمًۭا",
       text2:
-        "And your Lord has decreed that you not worship except Him, and to parents, good treatment. Whether one or both of them reach old age [while] with you, say not to them 'uff,' and do not repel them but speak to them a noble word.",
+        "Dan Tuhanmu telah memerintahkan supaya kamu jangan menyembah selain Dia dan hendaklah kamu berbuat baik pada ibu bapakmu dengan sebaik-baiknya. Jika salah seorang di antara keduanya atau kedua-duanya sampai berumur lanjut dalam pemeliharaanmu, maka sekali-kali janganlah kamu mengatakan kepada keduanya perkataan 'ah' dan janganlah kamu membentak mereka dan ucapkanlah kepada mereka perkataan yang mulia.",
       list1:
-        "Earns Allah's Pleasure: Respecting and serving parents is a way to earn the pleasure of Allah, as it is one of the most emphasized acts in Islam.",
+        "Mendapatkan Ridha Allah: Menghormati dan melayani orang tua adalah cara untuk mendapatkan ridha Allah.",
       list2:
-        "Strengthens Family Bonds: It fosters a loving and supportive family environment, strengthening the ties between parents and children",
+        "Memperkuat Ikatan Keluarga: Menumbuhkan lingkungan keluarga yang penuh kasih dan saling mendukung.",
       list3:
-        "Ensures Blessings in Life: Respecting parents brings blessings and barakah (blessings) to a person's life, including in wealth, health, and happiness.",
+        "Menjamin Keberkahan dalam Hidup: Berbakti kepada orang tua membawa keberkahan dalam harta, kesehatan, dan kebahagiaan.",
       list4:
-        "Leads to Paradise: In numerous hadiths, the Prophet (PBUH) mentioned that honoring parents is a pathway to Jannah (paradise).",
+        "Jalan Menuju Surga: Dalam banyak hadits, Nabi SAW menyebutkan bahwa berbakti kepada orang tua adalah jalan menuju Jannah (surga).",
     },
 
     {
       id: 7,
       tittle: "الدخل الحلال",
-      subTittle: "Halal Income",
+      subTittle: "Penghasilan Halal",
       text: "يَا أَيُّهَا الَّذِينَ آمَنُوا۟ لَا تَأْكُلُوا۟ أَمْوَٰلَكُمْ بَيْنَكُمْ بِالْبَاطِلِ وَتُدْلُوا۟ بِهَآ إِلَىٰ ٱلْحُكَّامِ لِتَأْكُلُوا۟ فَرِيقًۭا مِّنْ أَمْوَٰلِ النَّاسِ بِالْإِثْمِ وَأَنتُمْ تَعْلَمُونَ",
       text2:
-        "O you who have believed, do not consume one another's wealth unjustly or send it [in bribery] to the rulers in order that [they might aid] you [to] consume a portion of the wealth of the people in sin, while you know [it is unlawful].",
+        "Wahai orang-orang yang beriman! Janganlah kamu memakan harta sesamamu dengan jalan yang batil (tidak benar), kecuali dengan jalan perniagaan yang berlaku dengan suka sama suka di antara kamu.",
       list1:
-        "Purity of Wealth: Halal income ensures that one's wealth is earned through lawful means and is free from sin.",
+        "Kemurnian Harta: Pendapatan halal memastikan harta seseorang diperoleh dengan cara yang sah dan bebas dari dosa.",
       list2:
-        "Blessings in Wealth: Halal earnings bring barakah (blessings) into a person's life, including increased prosperity and contentment.",
+        "Keberkahan dalam Harta: Penghasilan halal membawa berkah, termasuk peningkatan kemakmuran dan kepuasan.",
       list3:
-        "Protection from Punishment: Earning halal income keeps a person safe from Allah's punishment and provides a source of lawful sustenance.",
+        "Perlindungan dari Siksa: Mencari nafkah yang halal menjaga seseorang dari adzab Allah.",
       list4:
-        "Facilitates Good Deeds: With halal income, a person is better able to spend in the way of Allah, such as giving Zakah, supporting family, and helping the needy.",
+        "Memudahkan Amal Saleh: Dengan penghasilan halal, seseorang lebih mampu berinfaq di jalan Allah, menyokong keluarga, dan membantu yang membutuhkan.",
     },
 
     {
       id: 8,
       tittle: "الغِيبة وَالنَّمِيمَة",
-      subTittle: "Backbiting and Slander",
+      subTittle: "Ghibah dan Adu Domba",
       text: "وَلَا يَغْتَبْ بَعْضُكُمْ بَعْضًۭا ۚ أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًۭا فَكَرِهْتُمُوهُ ۚ وَاتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ تَوَّابٌۭ رَّحِيمٌ",
       text2:
-        "And do not backbite each other. Would one of you like to eat the flesh of his dead brother? You would detest it. And fear Allah. Indeed, Allah is Accepting of repentance and Merciful.",
+        "Dan janganlah sebahagian kamu menggunjing sebahagian yang lain. Sukakah salah seorang di antara kamu memakan daging saudaranya yang sudah mati? Maka tentulah kamu merasa jijik kepadanya. Dan bertakwalah kepada Allah. Sesungguhnya Allah Maha Penerima taubat lagi Maha Penyayang.",
       list1:
-        "Violates the Honor of Others: Backbiting and slander harm the reputation and dignity of others, which is forbidden in Islam.",
+        "Melanggar Kehormatan Orang Lain: Menggunjing dan mengadu domba merusak reputasi dan martabat orang lain, yang dilarang dalam Islam.",
       list2:
-        "Leads to Punishment: Those who engage in backbiting or slander risk punishment from Allah on the Day of Judgment.",
+        "Menuju Siksa: Mereka yang terlibat dalam ghibah berisiko mendapatkan siksa dari Allah di Hari Penghakiman.",
       list3:
-        "Destroys Social Harmony: It causes division, mistrust, and conflict within the community, breaking social bonds.",
+        "Merusak Keharmonisan Sosial: Hal ini menyebabkan perpecahan, ketidakpercayaan, dan konflik dalam masyarakat.",
       list4:
-        "Hinders Spiritual Growth: Engaging in such behavior prevents a person from achieving true piety and closeness to Allah.",
+        "Menghambat Pertumbuhan Spiritual: Perilaku tersebut mencegah seseorang dari mencapai ketakwaan sejati.",
     },
 
     {
       id: 9,
       tittle: "العلم في الإسلام",
-      subTittle: "Knowledge in Islam",
+      subTittle: "Ilmu dalam Islam",
       text: "يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ ۗ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ",
       text2:
-        "Allah will raise those who have believed among you and those who were given knowledge, by degrees. And Allah is acquainted with what you do.",
+        "Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu pengetahuan beberapa derajat. Dan Allah Maha Mengetahui apa yang kamu kerjakan.",
       list1:
-        "Increases Faith: Acquiring knowledge deepens understanding of Islam and strengthens one’s faith and connection to Allah.",
+        "Meningkatkan Iman: Memperoleh ilmu memperdalam pemahaman tentang Islam dan memperkuat hubungan kepada Allah.",
       list2:
-        "Leads to Good Deeds: Knowledge empowers individuals to act in accordance with Islamic teachings, promoting righteousness and good actions.",
+        "Menuju Amal Saleh: Ilmu memberdayakan individu untuk bertindak sesuai ajaran Islam, mempromosikan kebenaran.",
       list3:
-        "Elevates Status in the Hereafter: Those who seek beneficial knowledge are highly regarded in the sight of Allah and rewarded in the Hereafter.",
+        "Mengangkat Derajat di Akhirat: Mereka yang mencari ilmu yang bermanfaat sangat dihargai di sisi Allah.",
       list4:
-        "Promotes Social and Economic Development: Knowledge enables individuals to contribute positively to society, improve their personal lives, and advance their communities.",
+        "Mendorong Perkembangan Masyarakat: Ilmu memungkinkan individu untuk berkontribusi positif bagi masyarakat dan memajukan komunitas mereka.",
     },
 
     {
       id: 10,
       tittle: "الصلاة الجماعية",
-      subTittle: "Congregational Prayer",
+      subTittle: "Shalat Berjamaah",
       text: "صَلاةُ الرَّجُلِ فِي جَمَاعَةٍ تَفْضُلُ عَلَىٰ صَلاتِهِ فِي بَيْتِهِ وَصَلاتِهِ فِي سُوقِهِ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً.",
       text2:
-        "The prayer of a man in congregation is better than his prayer in his house or in his market by twenty-seven degrees.",
+        "Shalat seseorang secara berjamaah lebih utama daripada shalatnya di rumah atau di pasarnya dengan selisih dua puluh tujuh derajat.",
       list1:
-        "Increases Reward: Praying in congregation brings a higher reward compared to praying individually.",
+        "Meningkatkan Pahala: Shalat berjamaah mendatangkan pahala yang lebih tinggi dibandingkan shalat sendirian.",
       list2:
-        "Strengthens Community Bonds: It fosters a sense of unity and brotherhood among Muslims, enhancing social cohesion.",
+        "Memperkuat Ikatan Komunitas: Menumbuhkan rasa persatuan dan persaudaraan di antara sesama Muslim, meningkatkan kohesi sosial.",
       list3:
-        "Improves Spiritual Discipline: Congregational prayer helps instill regularity, punctuality, and devotion to worship.",
+        "Meningkatkan Disiplin Spiritual: Shalat berjamaah membantu menanamkan keteraturan, ketepatan waktu, dan kekhusyukan dalam ibadah.",
       list4:
-        "Provides Support and Encouragement: Praying together encourages others, strengthens faith, and allows for mutual support in the community.",
+        "Memberikan Dukungan dan Dorongan: Beribadah bersama mendorong semangat orang lain, memperkuat iman, dan memungkinkan dukungan timbal balik dalam komunitas.",
     },
 
     {
       id: 11,
       tittle: "الأخلاق النبيلة",
-      subTittle: "Noble Ethics",
+      subTittle: "Akhlak Mulia",
       text: "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ",
-      text2: "And indeed, you are of a great moral character.",
+      text2: "Dan sesungguhnya engkau benar-benar berbudi pekerti yang agung.",
       list1:
-        "Fosters Good Relationships: Noble ethics promote kindness, honesty, and respect, leading to stronger relationships in society.",
+        "Menumbuhkan Hubungan yang Baik: Akhlak mulia mendorong kebaikan, kejujuran, dan rasa hormat, yang mengarah pada hubungan yang lebih kuat dalam masyarakat.",
       list2:
-        "Attracts Allah's Pleasure: A person with good character earns Allah's love and mercy, which is essential for success in both this life and the Hereafter.",
+        "Mendatangkan Ridha Allah: Seseorang dengan karakter yang baik mendapatkan cinta dan rahmat Allah, yang sangat penting bagi kesuksesan di dunia dan akhirat.",
       list3:
-        "Leads to Paradise: The Prophet (PBUH) stated that those with the best character will be the closest to him on the Day of Judgment.",
+        "Jalan Menuju Surga: Nabi SAW menyatakan bahwa mereka yang memiliki akhlak terbaik akan menjadi yang paling dekat dengan beliau pada Hari Kiamat.",
       list4:
-        "Enhances Community Welfare: When individuals adopt noble ethics, it leads to a harmonious and prosperous society, where justice and kindness prevail.",
+        "Meningkatkan Kesejahteraan Komunitas: Ketika individu mengadopsi akhlak mulia, hal itu mengarah pada masyarakat yang harmonis dan sejahtera, di mana keadilan dan kebaikan diutamakan.",
     },
 
     {
       id: 12,
       tittle: "الحجاب والحياء",
-      subTittle: "Hijab and Modesty",
+      subTittle: "Hijab dan Kesopanan (Haya')",
       text: "...وَقُل لِّلْمُؤْمِنَٰتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِزَوْجِهِنَّ أَوْ أَبَائِهِنَّ أَوْ آٰبَاءِ زَوْجِهِنَّ",
       text2:
-        "And tell the believing women to lower their gaze and guard their private parts and not to display their adornment except that which [ordinarily] appears thereof and to wrap a portion of their headcovers over their chests and not to display their adornment except to their husbands, their fathers, their husbands' fathers...",
+        "Dan katakanlah kepada para perempuan yang beriman agar mereka menjaga pandangannya, dan memelihara kemaluannya, dan janganlah menampakkan perhiasannya (auratnya), kecuali yang (biasa) terlihat. Dan hendaklah mereka menutupkan kain kerudung ke dadanya, dan janganlah menampakkan perhiasannya (auratnya), kecuali kepada suami mereka, atau ayah mereka, atau ayah suami mereka...",
       list1:
-        "Protects a Woman’s Dignity: Hijab and modesty safeguard a woman’s honor and preserve her privacy in society.",
+        "Melindungi Martabat Wanita: Hijab dan kesopanan menjaga kehormatan wanita dan memelihara privasinya dalam masyarakat.",
       list2:
-        "Promotes Spiritual and Physical Purity: By adhering to modesty, individuals maintain purity in both body and spirit, aligning with Islamic values.",
+        "Mendorong Kesucian Spiritual dan Fisik: Dengan menjaga kesopanan, individu mempertahankan kesucian tubuh dan jiwa, selaras dengan nilai-nilai Islam.",
       list3:
-        "Fosters Respect: Modesty helps ensure that women are respected for their character and not objectified for their appearance.",
+        "Menumbuhkan Rasa Hormat: Kesopanan membantu memastikan bahwa wanita dihormati karena karakter mereka dan bukan dijadikan objek karena penampilan mereka.",
       list4:
-        "Draws Closer to Allah: Wearing the hijab and observing modesty are acts of obedience to Allah, which bring spiritual rewards and increase one’s closeness to Him.",
+        "Mendekatkan Diri kepada Allah: Mengenakan hijab dan menjaga kesopanan adalah bentuk ketaatan kepada Allah, yang membawa pahala spiritual dan meningkatkan kedekatan kepada-Nya.",
     },
 
     {
       id: 13,
       tittle: "الرفق باليتامى",
-      subTittle: "Kindness on Orphans",
+      subTittle: "Berbuat Baik kepada Anak Yatim",
       text: "وَيَسْـَٔلُونَكَ عَنِ الْيَتَـٰمَى ۚ قُلْ إِصْلَاحٌ لَّهُمْ خَيْرٌ ۖ وَإِنْ تُخَالِطُوهُمْ فَإِخْوَٰنُكُمْ ۗ وَٱللَّهُ يَعْلَمُ ٱلْمُفْسِدَ مِنَ ٱلْمُصْلِحِ ۚ وَلَوْ شَاءَ ٱللَّهُ لَفَتَنَكُمْ ۗ إِنَّ ٱللَّهَ عَزِيزٌ حَكِيمٌ",
       text2:
-        "And they ask you about orphans. Say, 'Improvement for them is best. And if you mix with them, they are your brothers. And Allah knows the corrupter from the reformer. And if Allah had willed, He could have put you in difficulty. Indeed, Allah is Exalted in Might and Wise.",
+        "Dan mereka bertanya kepadamu (Muhammad) tentang anak-anak yatim. Katakanlah, 'Memperbaiki keadaan mereka adalah baik. Dan jika kamu bergaul dengan mereka, maka mereka adalah saudara-saudaramu. Dan Allah mengetahui orang yang berbuat kerusakan dari orang yang berbuat kebaikan. Dan jika Allah menghendaki, niscaya Dia mendatangkan kesulitan kepadamu. Sesungguhnya Allah Mahaperkasa, Mahabijaksana.'",
       list1:
-        "Earns Allah’s Favor: Showing kindness to orphans brings the pleasure of Allah and rewards in the Hereafter.",
+        "Mendapatkan Ridha Allah: Menunjukkan kebaikan kepada anak yatim mendatangkan keridhaan Allah dan pahala di akhirat.",
       list2:
-        "Promotes Social Justice: Helping orphans ensures that they are cared for and treated equally, fostering a fair and compassionate society.",
+        "Mendorong Keadilan Sosial: Membantu anak yatim memastikan bahwa mereka dirawat dan diperlakukan secara setara, menumbuhkan masyarakat yang adil dan penyayang.",
       list3:
-        "Fulfills an Islamic Duty: Caring for orphans is an act of compassion that is highly emphasized in the Qur'an and Hadith.",
+        "Memenuhi Kewajiban Islam: Merawat anak yatim adalah tindakan kasih sayang yang sangat ditekankan dalam Al-Qur'an dan Hadits.",
       list4:
-        "Leads to Paradise: The Prophet Muhammad (PBUH) mentioned that caring for orphans will be a means to enter Paradise, making it a key practice for Muslims.",
+        "Jalan Menuju Surga: Nabi Muhammad SAW menyebutkan bahwa merawat anak yatim akan menjadi sarana untuk masuk surga, menjadikannya praktik utama bagi umat Islam.",
     },
 
     {
       id: 14,
       tittle: "أهمية الوقت",
-      subTittle: "Importance of Time",
+      subTittle: "Pentingnya Waktu",
       text: "وَالْعَصْرِ إِنَّ الإِنسَانَ لَفِي خُسْرٍ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
       text2:
-        "By time, indeed, mankind is in loss, except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
+        "Demi masa. Sungguh, manusia berada dalam kerugian, kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran.",
       list1:
-        "Maximizes Productivity: Proper use of time allows individuals to perform good deeds, fulfill obligations, and seek knowledge.",
+        "Memaksimalkan Produktivitas: Penggunaan waktu yang tepat memungkinkan individu untuk melakukan amal saleh, memenuhi kewajiban, dan mencari ilmu.",
       list2:
-        "Achieves Balance: Islam encourages balancing work, worship, family, and personal time, helping maintain a healthy and organized life.",
+        "Mencapai Keseimbangan: Islam mendorong keseimbangan antara pekerjaan, ibadah, keluarga, dan waktu pribadi, membantu menjaga kehidupan yang sehat dan teratur.",
       list3:
-        "Prevents Regret: Time is a precious gift from Allah, and wasting it leads to regret, especially on the Day of Judgment.",
+        "Mencegah Penyesalan: Waktu adalah anugerah berharga dari Allah, dan menyia-nyiakannya akan berujung pada penyesalan, terutama pada Hari Kiamat.",
       list4:
-        "Draws Closer to Allah: By using time wisely, one can increase their acts of worship, prayer, and good deeds, thus drawing closer to Allah.",
+        "Mendekatkan Diri kepada Allah: Dengan menggunakan waktu secara bijak, seseorang dapat meningkatkan ibadah, doa, dan amal saleh, sehingga mendekatkan diri kepada Allah.",
     },
 
     {
       id: 15,
       tittle: "الحلال والحرام في التجارة",
-      subTittle: "Halal and Haram in Trade",
+      subTittle: "Halal dan Haram dalam Perdagangan",
       text: "يَا أَيُّهَا الَّذِينَ آمَنُوا۟ لَا تَأْكُلُوا۟ أَمْوَٰلَكُمْ بَيْنَكُمْ بِالْبَاطِلِ وَلَا تَسْتَعْمِلُوا۟هَا فِي سُبُلِ الْفِسْقِ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْظَّـٰلِمُونَ",
       text2:
-        "O you who have believed, do not consume one another's wealth unjustly or send it [in bribery] to the rulers in order to consume a portion of the wealth of the people in wrongdoing, while you know [it is unlawful].",
+        "Wahai orang-orang yang beriman! Janganlah kamu memakan harta sesamamu dengan jalan yang batil (tidak benar) atau mengirimkannya [sebagai suap] kepada para penguasa agar kamu dapat memakan sebagian harta orang lain dengan jalan dosa, padahal kamu tahu [bahwa hal itu melanggar hukum].",
       list1:
-        "Avoiding Interest (Riba): Any transaction involving interest is considered haram (forbidden). Trade must be free of riba to be halal.",
+        "Menghindari Riba: Setiap transaksi yang melibatkan bunga dianggap haram. Perdagangan harus bebas dari riba agar menjadi halal.",
       list2:
-        "Honesty and Integrity: Trade should be conducted with honesty, transparency, and fairness, avoiding deceitful practices like fraud and false advertising.",
+        "Kejujuran dan Integritas: Perdagangan harus dilakukan dengan kejujuran, transparansi, dan keadilan, menghindari praktik tipu daya seperti penipuan dan iklan palsu.",
       list3:
-        "Permissible Goods: Only goods and services that are halal (permissible) can be traded. For example, selling alcohol or pork is prohibited.",
+        "Barang yang Diperbolehkan: Hanya barang dan jasa yang halal yang boleh diperdagangkan. Sebagai contoh, menjual alkohol atau daging babi dilarang.",
       list4:
-        "Avoiding Exploitation: Traders must not exploit others through unfair pricing, manipulation, or coercion, ensuring that both parties are treated justly.",
+        "Menghindari Eksploitasi: Pedagang tidak boleh mengeksploitasi orang lain melalui penetapan harga yang tidak adil, manipulasi, atau paksaan, memastikan kedua belah pihak diperlakukan secara adil.",
     },
 
     {
       id: 16,
       tittle: "تجنب الربا",
-      subTittle: "Avoiding Usury",
+      subTittle: "Menghindari Riba",
       text: "يَا أَيُّهَا الَّذِينَ آمَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَآ أَضْعَافًا مُّدْعَفَةًۭ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
       text2:
-        "O you who have believed, do not consume usury, doubled and multiplied, but fear Allah that you may be successful.",
+        "Wahai orang-orang yang beriman! Janganlah kamu memakan riba dengan berlipat ganda dan bertakwalah kepada Allah agar kamu beruntung.",
       list1:
-        "Protects Financial Justice: Usury exploits the poor and vulnerable, while avoiding it ensures fairness and justice in economic transactions.",
+        "Melindungi Keadilan Finansial: Riba mengeksploitasi kaum miskin dan rentan, sementara menghindarinya memastikan kewajaran dan keadilan dalam transaksi ekonomi.",
       list2:
-        "Increases Barakah (Blessing): Transactions without usury are blessed by Allah, leading to sustainable financial growth and prosperity.",
+        "Meningkatkan Barakah (Keberkahan): Transaksi tanpa riba diberkahi oleh Allah, mengarah pada pertumbuhan dan kemakmuran finansial yang berkelanjutan.",
       list3:
-        "Preserves Social Harmony: By prohibiting usury, Islam prevents conflicts and inequalities that arise from unfair financial practices.",
+        "Menjaga Harmoni Sosial: Dengan melarang riba, Islam mencegah konflik dan ketimpangan yang timbul dari praktik keuangan yang tidak adil.",
       list4:
-        "Fosters Trust in the Economy: Avoiding usury promotes a just financial system based on mutual trust and cooperation, benefiting society as a whole.",
+        "Menumbuhkan Kepercayaan dalam Ekonomi: Menghindari riba mempromosikan sistem keuangan yang adil berdasarkan kepercayaan dan kerja sama timbal balik, yang bermanfaat bagi masyarakat secara keseluruhan.",
     },
 
     {
       id: 17,
       tittle: "الحيوانات في الإسلام",
-      subTittle: "Animals in Islam",
+      subTittle: "Hewan dalam Islam",
       text: "وَإِنَّ لَكُمْ فِي ٱلْأَنْعَـٰمِ لَعِبْرَةًۭ نُّسْقِيكُم مِّمَّا فِى بُطُونِهَا وَفِىهِا مَنَٰفِعُ لَكُمْ وَعَلَيْهَا وَفِى ٱلْبَحْرِ تَأْكُلُونَ",
       text2:
-        "And indeed, in the livestock there is a lesson for you. We give you to drink from what is in their bellies, and for you in them are many benefits, and of them you eat.",
+        "Dan sesungguhnya pada hewan ternak itu benar-benar terdapat pelajaran bagi kamu. Kami memberi minum kamu dari apa yang ada dalam perutnya, dan pada hewan-hewan itu terdapat banyak manfaat untukmu, dan sebagian darinya kamu makan.",
       list1:
-        "Mercy and Compassion: Islam encourages treating animals with kindness, mercy, and respect, prohibiting cruelty or unnecessary harm.",
+        "Rahmat dan Kasih Sayang: Islam mendorong perlakuan terhadap hewan dengan kebaikan, rahmat, dan rasa hormat, melarang kekejaman atau bahaya yang tidak perlu.",
       list2:
-        "Animals as a Blessing: Animals provide sustenance, labor, and companionship, which are considered blessings from Allah.",
+        "Hewan sebagai Berkah: Hewan menyediakan rezeki, tenaga kerja, dan persahabatan, yang dianggap sebagai berkah dari Allah.",
       list3:
-        "Rights of Animals: Islam grants animals rights, including proper feeding, shelter, and care, and forbids any form of abuse.",
+        "Hak-Hak Hewan: Islam memberikan hak kepada hewan, termasuk pemberian makan yang layak, tempat berteduh, dan perawatan, serta melarang segala bentuk penyiksaan.",
       list4:
-        "Accountability on the Day of Judgment: The Prophet Muhammad (PBUH) taught that even the way animals are treated will be questioned on the Day of Judgment.",
+        "Pertanggungjawaban pada Hari Kiamat: Nabi Muhammad SAW mengajarkan bahwa bahkan cara hewan diperlakukan akan dimintai pertanggungjawaban pada Hari Kiamat.",
     },
 
     {
       id: 18,
       tittle: "مفاتيح السعادة",
-      subTittle: "Keys to Happiness",
+      subTittle: "Kunci Kebahagiaan",
       text: "مَنْ عَمِلَ صَـٰلِحًۭا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌۭ فَلَنُحْيِيَنَّهُۥ حَيَاةًۭ طَيِّبَةًۭ ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا۟ يَعْمَلُونَ",
       text2:
-        "Whoever does righteous deeds, whether male or female, while he is a believer – We will surely cause him to live a good life. And We will surely give them their reward according to the best of what they used to do.",
+        "Barangsiapa mengerjakan kebajikan, baik laki-laki maupun perempuan dalam keadaan beriman, maka pasti akan Kami berikan kepadanya kehidupan yang baik dan akan Kami beri balasan pahala kepada mereka dengan yang lebih baik dari apa yang telah mereka kerjakan.",
       list1:
-        "Faith in Allah (Iman): Believing in Allah and following His guidance brings inner peace and contentment.",
+        "Iman kepada Allah: Beriman kepada Allah dan mengikuti petunjuk-Nya membawa kedamaian batin dan kepuasan.",
       list2:
-        "Gratitude (Shukr): Being grateful for Allah's blessings leads to a positive outlook on life and lasting happiness.",
+        "Syukur: Bersyukur atas nikmat Allah mengarah pada pandangan positif tentang kehidupan dan kebahagiaan yang langgeng.",
       list3:
-        "Righteous Deeds: Engaging in good deeds and helping others brings fulfillment and strengthens the bond with Allah.",
+        "Amal Saleh: Terlibat dalam perbuatan baik dan membantu orang lain membawa kepuasan dan memperkuat ikatan dengan Allah.",
       list4:
-        "Patience (Sabr): Practicing patience in the face of trials and hardships helps maintain peace and happiness in difficult times.",
+        "Sabar: Mempraktikkan kesabaran dalam menghadapi cobaan dan kesulitan membantu menjaga kedamaian dan kebahagiaan di masa-masa sulit.",
     },
 
     {
       id: 19,
       tittle: "العلاقات بين المسلمين وغير المسلمين",
-      subTittle: "Relations Between Muslims and Non-Muslims",
-      text: "لَا يَنْهَٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ لَمْ يُقَاتِلُوكُمْ فِى ٱلدِّينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ أَنْ تَبَرُّوهُمْ وَتُقْسِطُوا۟ إِلَيْهِمْ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُقْسِطِينَ",
+      subTittle: "Hubungan Antara Muslim dan Non-Muslim",
+      text: "لَا يَنْهَٰكُمُ ٱللَّهُ عَنِ ٱلَّذِينَ لمْ يُقَاتِلُوكُمْ فِى ٱلدِّينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ أَنْ تَبَرُّوهُمْ وَتُقْسِطُوا۟ إِلَيْهِمْ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُقْسِطِينَ",
       text2:
-        "Allah does not forbid you from those who do not fight you because of religion and do not expel you from your homes – from being righteous toward them and acting justly toward them. Indeed, Allah loves those who act justly.",
+        "Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang-orang yang tidak memerangimu karena agama dan tidak mengusirmu dari negerimu. Sesungguhnya Allah menyukai orang-orang yang berlaku adil.",
       list1:
-        "Peaceful Coexistence: Islam promotes peaceful relationships, advocating for fairness, kindness, and justice in dealings with non-Muslims.",
+        "Koeksistensi Damai: Islam mempromosikan hubungan yang damai, mengadvokasi kewajaran, kebaikan, dan keadilan dalam berurusan dengan non-Muslim.",
       list2:
-        "Respect and Tolerance: Muslims are encouraged to respect non-Muslims and engage in dialogue while maintaining their own beliefs.",
+        "Rasa Hormat dan Toleransi: Umat Islam didorong untuk menghormati non-Muslim dan terlibat dalam dialog sambil tetap mempertahankan keyakinan mereka sendiri.",
       list3:
-        "Helping Others: Muslims are encouraged to assist those in need, regardless of their faith, as an act of compassion and humanity.",
+        "Membantu Sesama: Umat Islam didorong untuk membantu mereka yang membutuhkan, tanpa memandang keyakinan mereka, sebagai bentuk kasih sayang dan kemanusiaan.",
       list4:
-        "Upholding Justice: Muslims are taught to act justly with everyone, including non-Muslims, ensuring fairness and equity in all relationships.",
+        "Menegakkan Keadilan: Umat Islam diajarkan untuk berlaku adil kepada siapa pun, termasuk non-Muslim, memastikan kewajaran dan kesetaraan dalam semua hubungan.",
     },
 
     {
       id: 20,
       tittle: "مسؤوليات المسلمين تجاه الطبيعة",
-      subTittle: "Responsibilities of Muslims Toward Nature",
+      subTittle: "Tanggung Jawab Muslim terhadap Alam",
       text: "إِنَّا جَعَلْنَا فِى ٱلْأَرْضِ جَمِيعًۭا مِّنَ ٱلْمَزَٰرِعِ وَفِى سَمَاءٍۢ مِّنَ ٱلْرِّيَـٰحِ لَعَـٰلِكُمْ تَذَكَّرُونَ",
       text2:
-        "Indeed, in the creation of the heavens and the earth, and the alternation of the night and the day, and the [great] creatures in which He has scattered through the earth are signs for a people who give thought.",
+        "Sesungguhnya dalam penciptaan langit dan bumi, silih bergantinya malam dan siang, serta makhluk-makhluk [besar] yang Dia tebarkan di bumi adalah tanda-tanda bagi orang-orang yang berpikir.",
       list1:
-        "Preserving the Environment: Islam encourages the protection of the earth, including conserving water, planting trees, and minimizing waste.",
+        "Melestarikan Lingkungan: Islam mendorong perlindungan bumi, termasuk menghemat air, menanam pohon, dan meminimalkan limbah.",
       list2:
-        "Avoiding Pollution: Muslims are urged to avoid harming the environment through actions such as polluting water, air, or land.",
+        "Menghindari Pencemaran: Umat Islam didesak untuk menghindari kerusakan lingkungan melalui tindakan seperti mencemari air, udara, atau tanah.",
       list3:
-        "Respecting Animals: Islam teaches the proper treatment of animals, ensuring they are not mistreated, and encourages using them for beneficial purposes without abuse.",
+        "Menghormati Hewan: Islam mengajarkan perlakuan yang tepat terhadap hewan, memastikan mereka tidak disiksa, dan mendorong penggunaan mereka untuk tujuan yang bermanfaat tanpa penganiayaan.",
       list4:
-        "Gratitude and Stewardship: Muslims are reminded that nature is a trust from Allah, and they are responsible for maintaining its balance and using its resources wisely.",
+        "Syukur dan Amanah: Umat Islam diingatkan bahwa alam adalah amanah dari Allah, dan mereka bertanggung jawab untuk menjaga keseimbangannya serta menggunakan sumber dayanya secara bijaksana.",
     },
 
     {
       id: 21,
       tittle: "آداب الطعام في الإسلام",
-      subTittle: "Etiquettes of Eating in Islam",
+      subTittle: "Adab Makan dalam Islam",
       text: "يَا أَيُّهَا الَّذِينَ آمَنُوا۟ كُلُوا۟ وَٱشْرَبُوا۟ وَلا تُسْرِفُوا۟ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
       text2:
-        "O you who have believed, eat and drink, but do not be excessive. Indeed, He does not like those who commit excess.",
-      list1: `Bismillah Before Eating: Muslims are encouraged to say "Bismillah" (In the name of Allah) before eating to begin their meal with blessings.`,
+        "Wahai orang-orang yang beriman, makan dan minumlah, tetapi janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan.",
+      list1: `Membaca Bismillah Sebelum Makan: Umat Islam didorong untuk mengucapkan "Bismillah" (Dengan nama Allah) sebelum makan untuk memulai hidangan dengan keberkahan.`,
       list2:
-        "Eating with the Right Hand: It is recommended to eat with the right hand, as the left hand is considered impolite for eating.",
+        "Makan dengan Tangan Kanan: Dianjurkan untuk makan dengan tangan kanan, karena tangan kiri dianggap tidak sopan untuk makan.",
       list3:
-        "Moderation: Islam teaches moderation in eating, avoiding overeating or wasting food.",
+        "Kesederhanaan (Moderasi): Islam mengajarkan kesederhanaan dalam makan, menghindari makan berlebihan atau membuang-buang makanan.",
       list4:
-        "Sharing Food: Sharing food with others, especially those in need, is highly encouraged in Islam, promoting generosity and compassion.",
+        "Berbagi Makanan: Berbagi makanan dengan orang lain, terutama mereka yang membutuhkan, sangat dianjurkan dalam Islam, mempromosikan kedermawanan dan kasih sayang.",
     },
 
     {
       id: 22,
       tittle: "النية الصادقة",
-      subTittle: "Sincere Intentions",
+      subTittle: "Niat yang Ikhlas",
       text: "وَمَآ أُمِرُوا۟ا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَاةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ",
       text2:
-        "And they were not commanded except to worship Allah, [being] sincere to Him in religion, inclining to truth, and to establish prayer and give zakah. And that is the correct religion.",
+        "Padahal mereka tidak disuruh kecuali supaya menyembah Allah dengan memurnikan ketaatan kepada-Nya dalam (menjalankan) agama yang lurus, dan supaya mereka mendirikan shalat dan menunaikan zakat; dan yang demikian itulah agama yang lurus.",
       list1:
-        "Pure Worship: Sincere intentions are vital for true worship. Actions should be done solely for the sake of Allah, not for show or worldly gain.",
+        "Ibadah yang Murni: Niat yang ikhlas sangat penting untuk ibadah yang sejati. Tindakan harus dilakukan semata-mata karena Allah, bukan untuk pamer atau keuntungan duniawi.",
       list2:
-        "Purification of Heart: Sincerity purifies the heart and ensures that all actions align with faith and devotion to Allah.",
+        "Pembersihan Hati: Keikhlasan menyucikan hati dan memastikan bahwa semua tindakan selaras dengan iman dan pengabdian kepada Allah.",
       list3:
-        "Reward from Allah: Sincere actions, even if small, are rewarded greatly by Allah, as the intention behind them is what counts.",
+        "Pahala dari Allah: Tindakan yang ikhlas, meskipun kecil, akan dibalas dengan pahala yang besar oleh Allah, karena niat di baliknya adalah yang utama.",
       list4:
-        "Guidance in Life: Sincerity in intentions leads to Allah's guidance and blessings, providing clarity and peace in every aspect of life.",
+        "Petunjuk dalam Hidup: Keikhlasan dalam niat membawa pada petunjuk dan berkah Allah, memberikan kejelasan dan kedamaian dalam setiap aspek kehidupan.",
     },
 
     {
       id: 23,
       tittle: "آداب المائدة في الإسلام",
-      subTittle: "Islamic Table Manners",
+      subTittle: "Adab Meja Makan Islami",
       text: "وَكُلُوا۟ وَٱشْرَبُوا۟ وَلا تُسْرِفُوا۟ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
       text2:
-        "O you who have believed, eat and drink, but do not be excessive. Indeed, He does not like those who commit excess.",
-      list1: `Saying "Bismillah": Before eating, Muslims are encouraged to say "Bismillah" (In the name of Allah), acknowledging Allah's blessings.`,
+        "Wahai orang-orang yang beriman, makan dan minumlah, tetapi janganlah berlebih-lebihan. Sesungguhnya Allah tidak menyukai orang-orang yang berlebih-lebihan.",
+      list1: `Mengucapkan "Bismillah": Sebelum makan, umat Islam didorong untuk mengucapkan "Bismillah" (Dengan nama Allah), mengakui berkat Allah.`,
       list2:
-        "Eating with the Right Hand: Islam teaches that the right hand should be used for eating, as the left hand is generally reserved for other tasks.",
+        "Makan dengan Tangan Kanan: Islam mengajarkan bahwa tangan kanan harus digunakan untuk makan, sementara tangan kiri umumnya dicadangkan untuk tugas-tugas lain.",
       list3:
-        "Eating in Moderation: Islam emphasizes eating in moderation, avoiding excess and wastefulness, and appreciating the blessings of food.",
+        "Makan Secukupnya: Islam menekankan makan secukupnya, menghindari kelebihan dan kesia-siaan, serta menghargai berkah makanan.",
       list4:
-        "Sharing Food: Muslims are encouraged to share their food with others, especially the poor and needy, promoting generosity and compassion.",
+        "Berbagi Makanan: Umat Islam didorong untuk berbagi makanan mereka dengan orang lain, terutama kaum miskin dan membutuhkan, mempromosikan kedermawanan dan kasih sayang.",
     },
 
     {
@@ -511,201 +507,187 @@ let CoreTeachings = () => {
       subTittle: "Tahajjud",
       text: "وَمِنَ ٱللَّيْلِ فَتَهَجَّدْ بِهِۦ نَافِلَةًۭ لَّكَ ۚ عَسَىٰٓ أَن يَبْعَثَكَ رَبُّكَ مَقَامًۭا مَّحْمُودًۭا",
       text2:
-        "And during the night, pray with it as additional worship for you; it is expected that your Lord will resurrect you to a praised station.",
+        "Dan pada sebagian malam hari shalat Tahajjud-lah kamu sebagai suatu ibadah tambahan bagimu; mudah-mudahan Tuhanmu mengangkatmu ke tempat yang terpuji.",
       list1:
-        "Closeness to Allah: Tahajjud is a means to strengthen the bond between the believer and Allah, as it is an act of worship performed in solitude.",
+        "Kedekatan dengan Allah: Tahajjud adalah sarana untuk memperkuat hubungan antara orang beriman dan Allah, karena ini adalah bentuk ibadah yang dilakukan dalam kesendirian.",
       list2:
-        "Spiritual Elevation: Praying at night brings peace to the heart and increases one's spiritual state, helping the believer feel closer to Allah.",
+        "Peningkatan Spiritual: Shalat di malam hari membawa kedamaian ke dalam hati dan meningkatkan kondisi spiritual seseorang, membantu orang beriman merasa lebih dekat dengan Allah.",
       list3:
-        "Forgiveness of Sins: Tahajjud is a means for forgiveness of sins, as the Prophet Muhammad (PBUH) mentioned that the night prayer is an opportunity for Allah’s mercy.",
+        "Pengampunan Dosa: Tahajjud adalah sarana untuk mendapatkan pengampunan dosa, sebagaimana Nabi Muhammad SAW menyebutkan bahwa shalat malam adalah kesempatan untuk mendapatkan rahmat Allah.",
       list4:
-        "A Means for Answered Prayers: Tahajjud is a time when Allah is particularly receptive to the supplications of His servants, increasing the likelihood of prayers being answered.",
+        "Sarana Doa Terkabul: Tahajjud adalah waktu di mana Allah sangat menerima doa para hamba-Nya, meningkatkan kemungkinan doa tersebut dikabulkan.",
     },
 
     {
       id: 25,
       tittle: "الصدق",
-      subTittle: "Honesty",
+      subTittle: "Kejujuran",
       text: "يَا أَيُّهَا الَّذِينَ آمَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَقُولُوا۟ قَوْلًۭا سَدِيدًۭا  يُصْلِحْ لَكُمْ أَعْمَٰلَكُمْ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ فَقَدْ فَازَ فَوْزًۭا عَظِيمًۭا",
       text2:
-        "O you who have believed, fear Allah and speak words of appropriate justice. He will amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment.",
+        "Wahai orang-orang yang beriman! Bertakwalah kamu kepada Allah dan ucapkanlah perkataan yang benar. Niscaya Allah akan memperbaiki bagimu amalan-amalanmu dan mengampuni bagimu dosa-dosamu. Dan barangsiapa menaati Allah dan Rasul-Nya, maka sungguh dia telah mendapat kemenangan yang agung.",
       list1:
-        "Integrity in Faith: Honesty strengthens a person's faith and trust in Allah, promoting a sincere and righteous life.",
+        "Integritas dalam Iman: Kejujuran memperkuat iman dan kepercayaan seseorang kepada Allah, mempromosikan kehidupan yang tulus dan jujur.",
       list2:
-        "Trustworthiness: Being honest builds trust between individuals, whether in personal or community relationships.",
+        "Dapat Dipercaya: Bersikap jujur membangun kepercayaan antar individu, baik dalam hubungan pribadi maupun komunitas.",
       list3:
-        "Protection from Sin: Honesty helps avoid the negative consequences of lying and dishonesty, such as guilt, regret, and divine displeasure.",
+        "Perlindungan dari Dosa: Kejujuran membantu menghindari konsekuensi negatif dari berbohong dan ketidakjujuran, seperti rasa bersalah, penyesalan, dan ketidaksenangan ilahi.",
       list4:
-        "Guidance from Allah: The honest are guided to the truth by Allah and are rewarded for their truthful actions both in this life and the Hereafter.",
+        "Petunjuk dari Allah: Orang-orang yang jujur dibimbing ke arah kebenaran oleh Allah dan dibalas atas tindakan jujur mereka baik di dunia maupun di akhirat.",
     },
 
     {
       id: 26,
       tittle: "طرق تقوية الإيمان",
-      subTittle: "Ways to Strengthen Faith",
+      subTittle: "Cara Memperkuat Iman",
       text: "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَۤ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ وَإِذَا سُمِعَتْۥٓ ءَايَٰتُهُۥ زَادَتْهُمْ إِيمَٰنًۭا وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
       text2:
-        "The believers are only those who, when Allah is mentioned, their hearts become fearful, and when His verses are recited to them, it increases them in faith; and upon their Lord they rely.",
+        "Sesungguhnya orang-orang yang beriman ialah mereka yang bila disebut nama Allah gemetarlah hati mereka, dan apabila dibacakan ayat-ayat-Nya bertambahlah iman mereka (karenanya), dan hanya kepada Tuhanlah mereka bertawakal.",
       list1:
-        "Regular Prayer (Salah): Performing the five daily prayers consistently helps keep the heart connected to Allah and strengthens faith.",
+        "Shalat Tepat Waktu: Melaksanakan shalat lima waktu secara konsisten membantu menjaga hati tetap terhubung dengan Allah dan memperkuat iman.",
       list2:
-        "Reading and Reflecting on the Quran: Engaging with the Quran regularly increases knowledge and deepens the understanding of faith, making the heart more receptive to spiritual growth.",
+        "Membaca dan Merenungkan Al-Qur'an: Berinteraksi dengan Al-Qur'an secara rutin menambah pengetahuan dan memperdalam pemahaman tentang iman, membuat hati lebih reseptif terhadap pertumbuhan spiritual.",
       list3:
-        "Supplication (Dua): Asking Allah for guidance and strength through sincere supplication nurtures a deeper connection to Him.",
+        "Berdoa (Dua): Meminta petunjuk dan kekuatan kepada Allah melalui doa yang tulus memupuk hubungan yang lebih dalam dengan-Nya.",
       list4:
-        "Good Deeds and Charity: Engaging in acts of kindness, helping others, and maintaining good character strengthens the heart and increases spiritual awareness.",
+        "Amal Saleh dan Sedekah: Melakukan tindakan kebaikan, membantu orang lain, dan menjaga akhlak yang baik memperkuat hati dan meningkatkan kesadaran spiritual.",
     },
 
     {
       id: 27,
       tittle: "المسجد الحرام",
-      subTittle: "Masjid al-haram",
+      subTittle: "Masjidil Haram",
       text: "إِنَّمَا ٱلۡمُشۡرِكُونَ نَجِسٌۭ فَلَا يَجۡتَرِبُوا۟ ٱلۡمَسْجِدَ ٱلْحَرَامَ بَعْدَ عَامِهِۦۚ وَإِنۡ خِفْتُمْ فَقَوۡمٌۭا أَوْلَٰٓبَةًۭ كِتَٰبَ اللّهِ فَمَآ فِيهِۤۚ فَٱنقَلَبَةًۭ فَيَسْتَمْسِكُوا۟ ",
       text2:
-        "Indeed, the polytheists are unclean, so let them not approach Al-Masjid al-Haram after this, and if you fear poverty, Allah will enrich you from His bounty if He wills. Indeed, Allah is Knowing and Wise.",
+        "Sesungguhnya orang-orang musyrik itu najis, maka janganlah mereka mendekati Masjidilharam setelah tahun ini; dan jika kamu khawatir menjadi miskin, maka Allah nanti akan memberimu kekayaan dari karunia-Nya, jika Dia menghendaki. Sesungguhnya Allah Maha Mengetahui lagi Mahabijaksana.",
       list1:
-        "Sacred Sanctuary: Masjid al-Haram in Mecca is the holiest site in Islam, and the first place of worship built for mankind, as mentioned in the Quran.",
+        "Tempat Suci yang Sakral: Masjidil Haram di Mekkah adalah situs paling suci dalam Islam, dan tempat ibadah pertama yang dibangun untuk umat manusia, sebagaimana disebutkan dalam Al-Qur'an.",
       list2:
-        "Home to the Kaaba: The mosque houses the Kaaba, the most sacred structure in Islam, towards which all Muslims face in prayer (Qibla).",
+        "Rumah bagi Ka'bah: Masjid ini menampung Ka'bah, struktur paling suci dalam Islam, yang menjadi arah kiblat bagi seluruh umat Islam dalam shalat.",
       list3:
-        "Pilgrimage Destination: It is the focal point for millions of Muslims who perform the Hajj pilgrimage annually.",
+        "Tujuan Haji: Masjid ini merupakan titik fokus bagi jutaan umat Islam yang melaksanakan ibadah Haji setiap tahunnya.",
       list4:
-        "Spiritual Significance: Masjid al-Haram is considered the site of the first revelation to Prophet Muhammad (PBUH) and a place of immense spiritual reward for prayer and worship.",
+        "Signifikansi Spiritual: Masjidil Haram dianggap sebagai situs wahyu pertama bagi Nabi Muhammad SAW dan tempat dengan pahala spiritual yang sangat besar untuk shalat dan ibadah.",
     },
 
     {
       id: 28,
       tittle: "العدالة الاجتماعية",
-      subTittle: "Social Justice",
+      subTittle: "Keadilan Sosial",
       text: "إِنَّ ٱللَّهَ يَأْمُرُكُمۡ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُمْ بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِالْعَدْلِ ۚ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓ إِنَّ ٱللَّهَ كَانَ سَمِيعًۭا بَصِيرًۭا",
       text2:
-        "Indeed, Allah commands you to render trusts to whom they are due and when you judge between people to judge with justice. Excellent is that which Allah instructs you. Indeed, Allah is ever Hearing and Seeing.",
+        "Sesungguhnya Allah menyuruh kamu menyampaikan amanat kepada yang berhak menerimanya, dan (menyuruh kamu) apabila menetapkan hukum di antara manusia supaya kamu menetapkan dengan adil. Sesungguhnya Allah memberi pengajaran yang sebaik-baiknya kepadamu. Sesungguhnya Allah adalah Maha Mendengar lagi Maha Melihat.",
       list1:
-        "Fairness and Equality: Islam stresses that all individuals are equal in the eyes of Allah, and social justice ensures equal treatment and opportunities for everyone, regardless of their background.",
+        "Kewajaran dan Kesetaraan: Islam menekankan bahwa semua individu setara di mata Allah, dan keadilan sosial memastikan perlakuan dan peluang yang sama bagi setiap orang, tanpa memandang latar belakang mereka.",
       list2:
-        "Protection of Rights: Social justice in Islam includes the protection of people's rights, ensuring that everyone has access to resources, education, and opportunities for a dignified life.",
+        "Perlindungan Hak: Keadilan sosial dalam Islam mencakup perlindungan hak-hak masyarakat, memastikan bahwa setiap orang memiliki akses ke sumber daya, pendidikan, dan peluang untuk kehidupan yang bermartabat.",
       list3:
-        "Upholding Trusts: Justice involves fulfilling promises and protecting the rights entrusted to individuals, ensuring no one is wronged.",
+        "Menjaga Amanah: Keadilan melibatkan pemenuhan janji dan perlindungan hak-hak yang dipercayakan kepada individu, memastikan tidak ada yang dirugikan.",
       list4:
-        "Wealth Distribution: Islam emphasizes the fair distribution of wealth, encouraging charity, zakah, and helping the poor and needy to reduce inequality in society.",
+        "Distribusi Kekayaan: Islam menekankan distribusi kekayaan yang adil, mendorong amal, zakat, dan membantu kaum miskin serta membutuhkan untuk mengurangi ketimpangan dalam masyarakat.",
     },
 
     {
       id: 29,
       tittle: "الصبر والمثابرة",
-      subTittle: "Patience and Perseverance",
+      subTittle: "Kesabaran dan Ketabahan",
       text: "وَٱصۡبِرْ وَمَا صَبْرُكَ إِلَّا بِٱللَّهِ وَلَا تَحْزَن عَلَيْهِمْ وَلَا تَكُ فِى ضَيْقٍۢ مِّمَّا يَمْكُرُونَ",
       text2:
-        "And be patient, and your patience is not but through Allah. And do not grieve over them and do not be in distress from what they conspire.",
+        "Bersabarlah (Muhammad) dan kesabaranmu itu hanyalah bersumber dari Allah. Janganlah kamu bersedih hati terhadap mereka dan janganlah kamu bersempit dada terhadap apa yang mereka tipu dayakan.",
       list1:
-        "Strengthening Faith: Patience is a sign of trust in Allah's plan, and it strengthens one's faith and reliance on Him during difficult times.",
+        "Memperkuat Iman: Kesabaran adalah tanda kepercayaan pada rencana Allah, dan itu memperkuat iman serta ketergantungan seseorang kepada-Nya selama masa-masa sulit.",
       list2:
-        "Spiritual Reward: Allah promises immense rewards for those who are patient, including forgiveness and paradise.",
+        "Pahala Spiritual: Allah menjanjikan pahala yang sangat besar bagi mereka yang bersabar, termasuk pengampunan dan surga.",
       list3:
-        "Inner Peace: Patience helps in achieving mental calm and inner peace, allowing individuals to remain steadfast through trials and hardships.",
+        "Kedamaian Batin: Kesabaran membantu dalam mencapai ketenangan mental dan kedamaian batin, memungkinkan individu untuk tetap teguh melalui cobaan dan kesulitan.",
       list4:
-        "Development of Character: Perseverance in the face of adversity builds resilience and good character, leading to personal growth and improvement.",
+        "Pengembangan Karakter: Ketabahan dalam menghadapi kesulitan membangun ketangguhan dan akhlak yang baik, yang mengarah pada pertumbuhan dan perbaikan pribadi.",
     },
 
     {
       id: 30,
       tittle: "التوكل على الله",
-      subTittle: "Truat in Allah",
+      subTittle: "Tawakal kepada Allah",
       text: "وَمَن يَتَوَكَّلْ عَلَىٰ ٱللَّهِ فَهُوَ حَسۡبُهُۥۚ إِنَّ ٱللَّهَ بَٰلِغُ أَمْرِهِۦۚ قَدْ جَعَلَ ٱللَّهُ لِكُلِّ شَىۡءٍۢ قَدَرًۭا",
       text2:
-        "And whoever fears Allah... He will make a way for him to get out (from every difficulty). And will provide him from (sources) he never could imagine. And whoever fears Allah... He will make a way for him to get out (from every difficulty). And will provide him from (sources) he never could imagine.",
+        "Dan barangsiapa bertakwa kepada Allah niscaya Dia akan mengadakan baginya jalan keluar. Dan memberinya rezeki dari arah yang tiada disangka-sangkanya. Dan barangsiapa yang bertawakal kepada Allah niscaya Allah akan mencukupkan (keperluannya). Sesungguhnya Allah melaksanakan urusan yang (dikehendaki)-Nya. Sesungguhnya Allah telah mengadakan ketentuan bagi tiap-tiap sesuatu.",
       list1:
-        "Reliance on Divine Wisdom: Trust in Allah allows a person to have peace of mind, knowing that everything happens according to His divine wisdom.",
+        "Bersandar pada Kebijaksanaan Ilahi: Percaya kepada Allah memungkinkan seseorang memiliki ketenangan pikiran, mengetahui bahwa segala sesuatu terjadi sesuai dengan kebijaksanaan Ilahi-Nya.",
       list2:
-        "Emotional Resilience: With trust in Allah, a person remains steadfast and calm in facing life's challenges, understanding that Allah is always in control.",
+        "Ketangguhan Emosional: Dengan bertawakal kepada Allah, seseorang tetap teguh dan tenang dalam menghadapi tantangan hidup, memahami bahwa Allah selalu memegang kendali.",
       list3:
-        "Security in Times of Uncertainty: When you trust in Allah, you are confident that He will guide you through difficulties and provide solutions at the right time.",
+        "Keamanan di Saat Ketidakpastian: Ketika Anda bertawakal kepada Allah, Anda yakin bahwa Dia akan membimbing Anda melalui kesulitan dan memberikan solusi pada waktu yang tepat.",
       list4:
-        "Divine Support and Blessings: Allah promises to support those who trust Him, making ways for them where they see none and granting them peace and success in their endeavors.",
+        "Dukungan dan Berkah Ilahi: Allah berjanji untuk mendukung mereka yang bertawakal kepada-Nya, membukakan jalan bagi mereka di tempat yang tidak mereka duga dan memberikan mereka kedamaian serta kesuksesan dalam upaya mereka.",
     },
 
     {
       id: 31,
       tittle: "الواجبات تجاه الزوج",
-      subTittle: "Responsibilities Toward Spouse",
+      subTittle: "Tanggung Jawab terhadap Pasangan",
       text: "وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيۡـًۭٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًۭا كَثِيرًۭا",
       text2:
-        "And live with them in kindness. For if you dislike them – perhaps you dislike a thing and Allah makes therein much good.",
+        "Dan bergaullah dengan mereka secara patut. Kemudian bila kamu tidak menyukai mereka, (maka bersabarlah) karena mungkin kamu tidak menyukai sesuatu, padahal Allah menjadikan padanya kebaikan yang banyak.",
       list1:
-        "Kindness and Respect: It is essential to treat one's spouse with kindness, respect, and compassion, fulfilling emotional and physical needs.",
+        "Kebaikan dan Rasa Hormat: Sangat penting untuk memperlakukan pasangan dengan kebaikan, rasa hormat, dan kasih sayang, memenuhi kebutuhan emosional dan fisik.",
       list2:
-        "Providing Financial Support: The husband is responsible for providing for his wife’s needs, including food, shelter, and clothing, in a manner that is fair and just.",
+        "Memberikan Dukungan Finansial: Suami bertanggung jawab untuk menafkahi kebutuhan istrinya, termasuk makanan, tempat tinggal, dan pakaian, dengan cara yang adil dan benar.",
       list3:
-        "Mutual Care and Support: Both spouses are responsible for supporting each other, helping each other grow spiritually, emotionally, and mentally.",
+        "Kepedulian dan Dukungan Timbal Balik: Kedua pasangan bertanggung jawab untuk mendukung satu sama lain, membantu satu sama lain tumbuh secara spiritual, emosional, dan mental.",
       list4:
-        "Maintaining Honesty and Trust: Open and honest communication is vital in a marriage, ensuring trust and transparency between the partners.",
+        "Menjaga Kejujuran dan Kepercayaan: Komunikasi yang terbuka dan jujur sangat penting dalam pernikahan, memastikan kepercayaan dan transparansi antara pasangan.",
     },
 
     {
       id: 32,
       tittle: "آداب التحية",
-      subTittle: " ",
+      subTittle: "Adab Mengucapkan Salam",
       text: "إِذَا حُيِّيتُم بِتَحِيَّةٍۢ فَحَيُّوا۟ بِأَحْسَنَ مِّنْهَآ أَوْ رُدُّوهَاۚ إِنَّ ٱللَّهَ كَانَ عَلَىٰ كُلِّ شَىۡءٍۢ حَسِيبًۭا",
       text2:
-        "When you are greeted with a greeting, greet with one better than it or return it. Indeed, Allah is over all things accountable.",
-      list1: `Using the Greeting of Peace: It is recommended to greet others with "As-Salaamu Alaikum" (Peace be upon you), which is the Islamic greeting.`,
-      list2: `Responding to a Greeting: If someone greets you, it is important to respond, and if possible, return a better greeting, such as "Wa Alaikum As-Salaam wa Rahmatullahi wa Barakatuh.`,
+        "Apabila kamu dihormati dengan suatu penghormatan, maka balaslah penghormatan itu dengan yang lebih baik, atau balaslah penghormatan itu (dengan yang serupa). Sesungguhnya Allah memperhitungkan segala sesuatu.",
+      list1: `Menggunakan Salam Kedamaian: Dianjurkan untuk menyapa orang lain dengan "As-Salaamu Alaikum" (Semoga keselamatan tercurah kepadamu), yang merupakan salam islami.`,
+      list2: `Menanggapi Salam: Jika seseorang menyapa Anda, penting untuk meresponsnya, dan jika memungkinkan, berikan balasan yang lebih baik, seperti "Wa Alaikum As-Salaam wa Rahmatullahi wa Barakatuh".`,
       list3:
-        "Smiling While Greeting: Smiling when greeting others is encouraged in Islam, as it spreads positivity and good will.",
+        "Tersenyum Saat Menyapa: Tersenyum saat menyapa orang lain dianjurkan dalam Islam, karena itu menyebarkan kepositifan dan niat baik.",
       list4:
-        "Greeting Everyone: It is a good practice to greet everyone, including those you may not know personally, as it fosters community and mutual respect.",
+        "Menyapa Semua Orang: Adalah praktik yang baik untuk menyapa semua orang, termasuk mereka yang mungkin tidak Anda kenal secara pribadi, karena hal itu memupuk rasa komunitas dan saling menghormati.",
     },
 
     {
       id: 33,
       tittle: "الحسد والبغضاء",
-      subTittle: " ",
+      subTittle: "Hasad dan Kebencian",
       text: "وَلَا تَمْنُوا۟ بِفَضْلِكُمۡ بَعۡضَكُمۡ عَلَىٰ بَعۡضٍۢ ۚ لِلرِّجَالِ نَصِيبٌۭ مِّمَّا اكْتَسَبُوا۟ وَلِلنِّسَآءِ نَصِيبٌۭ مِّمَّا اكْتَسَبْنَ ۖ وَسْئَلُوا۟ ٱللَّهَ مِنۢ فَضْلِهِۦٓ إِنَّ ٱللَّهَ كَانَ بِكُلِّ شَىۡءٍ عَلِيمًۭا",
       text2:
-        "And do not wish for that by which Allah has made some of you exceed others. For men is a share of what they have earned, and for women is a share of what they have earned. And ask Allah of His favor. Indeed, Allah is ever, of all things, Knowing.",
+        "Dan janganlah kamu iri hati terhadap apa yang dikaruniakan Allah kepada sebagian kamu lebih banyak dari sebagian yang lain. (Karena) bagi orang laki-laki ada bagian dari apa yang mereka usahakan, dan bagi para wanita (pun) ada bagian dari apa yang mereka usahakan, dan mohonlah kepada Allah sebagian dari karunia-Nya. Sesungguhnya Allah Maha Mengetahui segala sesuatu.",
       list1:
-        "Avoiding Envy: Islam encourages believers to avoid envy, as it harms relationships and leads to negative feelings. Instead, one should be content with what Allah has provided them.",
+        "Menghindari Iri Hati: Islam mendorong umat beriman untuk menghindari iri hati, karena hal itu merusak hubungan dan menyebabkan perasaan negatif. Sebaliknya, seseorang harus merasa puas dengan apa yang telah Allah berikan kepada mereka.",
       list2:
-        "Encouraging Gratitude: Muslims are encouraged to be grateful for the blessings they have and to make supplications asking Allah for what is best for them, rather than envying others.",
+        "Mendorong Rasa Syukur: Umat Islam didorong untuk bersyukur atas nikmat yang mereka miliki dan berdoa memohon kepada Allah apa yang terbaik bagi mereka, daripada merasa iri kepada orang lain.",
       list3:
-        "Promoting Brotherhood: Islam teaches that believers are brothers and sisters to one another, and thus, hatred or jealousy should have no place in their hearts.",
+        "Mempromosikan Persaudaraan: Islam mengajarkan bahwa sesama mukmin adalah bersaudara, sehingga kebencian atau kecemburuan seharusnya tidak memiliki tempat di hati mereka.",
       list4:
-        "Forgiveness and Kindness: Overcoming hatred involves showing forgiveness and kindness to others, allowing peace and love to flourish in one's heart and the community.",
-    },
-
-    {
-      id: 0,
-      tittle: " ",
-      subTittle: " ",
-      text: " ",
-      text2: " ",
-      list1: " ",
-      list2: " ",
-      list3: " ",
-      list4: ``,
-    },
-
-    {
-      id: 0,
-      tittle: " ",
-      subTittle: " ",
-      text: " ",
-      text2: " ",
-      list1: " ",
-      list2: " ",
-      list3: " ",
-      list4: ``,
+        "Pengampunan dan Kebaikan: Mengatasi kebencian melibatkan menunjukkan pengampunan dan kebaikan kepada orang lain, membiarkan kedamaian dan kasih sayang berkembang di hati seseorang dan komunitas.",
     },
   ];
 
   return (
-    <>
-      <Nav pageName="Core Teachings" />
+    <div className="space-y-12 pb-20">
+      <Nav pageName="Ajaran Utama" />
 
-      <div className="container">
-        <h1 className="fw-bold mt-4">Core Teachings</h1>
-        <p>The basics and genrall topics of islam.</p>
+      <div className="relative h-64 md:h-80 rounded-[3rem] overflow-hidden group">
+        <div className="absolute inset-0 bg-neutral-900 group-hover:scale-105 transition-transform duration-700" />
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/40 to-black/80" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-8 space-y-4 text-center">
+          <h1 className="text-4xl md:text-6xl font-black text-white tracking-tighter">
+            Ajaran Utama Islam
+          </h1>
+          <p className="text-white/70 max-w-lg font-medium">
+            Kumpulan panduan dan pelajaran fundamental tentang prinsip-prinsip Islam untuk kehidupan sehari-hari.
+          </p>
+        </div>
+      </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {callCards.map((callCard) => (
           <div key={callCard.id}>
             <Card
@@ -721,7 +703,7 @@ let CoreTeachings = () => {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 };
 
